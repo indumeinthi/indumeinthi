@@ -1,0 +1,32 @@
+/*
+ * Font split
+ *   code cells / editors / console input .... Iosevka Term Nerd Font  (--nthx-font-mono)   + ligatures
+ *   cell outputs (stdout, errors, DataFrames) JetBrains Mono Nerd Font (--nthx-font-output) + ligatures
+ * Swap them by editing --nthx-font-output (or --nthx-font-mono in 01-tokens.css).
+ */
+:root:root, body, .jp-ThemedContainer {
+  --nthx-font-output: "Nthx Mono Alt", "JetBrainsMono Nerd Font", "JetBrainsMono NF", "Cascadia Code", Consolas, "DejaVu Sans Mono", monospace;
+}
+
+:root body .jp-OutputArea-output pre,
+:root body .jp-OutputArea-output code,
+:root body .jp-RenderedText,
+:root body .jp-RenderedText pre,
+:root body .jp-OutputArea-output table.dataframe td,
+:root body .jp-OutputArea-output .dataframe,
+:root body .jp-RenderedJSON {
+  font-family: var(--nthx-font-output);
+  font-variant-ligatures: normal;
+  font-feature-settings: "calt" 1, "liga" 1;
+}
+
+/* Rendered Markdown (notebook markdown cells + Markdown viewer) also uses Iosevka */
+:root body .jp-RenderedMarkdown,
+:root body .jp-MarkdownViewer,
+:root body .jp-RenderedMarkdown :is(h1, h2, h3, h4, h5, h6, p, li, td, th, blockquote, summary, dt, dd, figcaption) {
+  font-family: var(--nthx-font-mono);
+  font-variant-ligatures: normal;
+  font-feature-settings: "calt" 1, "liga" 1;
+}
+:root body .jp-RenderedMarkdown :is(h1, h2, h3, h4, h5, h6) { letter-spacing: 0; }  /* tight tracking was tuned for the sans UI font */
+:root body .jp-RenderedMarkdown, :root body .jp-MarkdownViewer { font-size: 15px; }

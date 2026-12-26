@@ -1,0 +1,177 @@
+/*
+ * Floating surfaces: menus, context menus, dialogs, popups, completer, tooltips,
+ * notifications, form controls, settings editor, launcher, document search.
+ * All floating surfaces share the "glass" recipe from the Obsidian theme:
+ *   translucent #181825 + backdrop blur + soft Everforest border + deep shadow.
+ */
+
+/* ── Menus & context menus ─────────────────────────────────── */
+:root body .lm-Menu {
+  background: var(--ef-glass); color: var(--ef-fg); border: 1px solid var(--ef-glass-border); border-radius: 10px;
+  padding: 5px; box-shadow: var(--ef-shadow-raised);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1); backdrop-filter: blur(14px) saturate(1.1);
+}
+:root body .lm-Menu-content { background: transparent; }
+:root body .lm-Menu-item { padding: 4px 8px 4px 4px; border-radius: 6px; margin: 1px 0; color: var(--ef-fg); min-height: 26px; }
+:root body .lm-Menu-item.lm-mod-active, :root body .lm-Menu-item.lm-mod-active:hover { background: var(--ef-selected); color: var(--ef-fg-hi); }
+:root body .lm-Menu-item.lm-mod-disabled { color: var(--ef-grey); opacity: .6; }
+:root body .lm-Menu-itemShortcut { color: var(--ef-grey); font-size: 12px; }
+:root body .lm-Menu-item.lm-mod-active .lm-Menu-itemShortcut { color: var(--ef-muted); }
+:root body .lm-Menu-item[data-type='separator'] > div::after { border-top: 1px solid rgba(211, 198, 170, 0.13); mix-blend-mode: normal; margin: 0 6px; }
+:root body .lm-Menu-itemIcon svg [fill], :root body .lm-Menu-itemSubmenuIcon svg [fill] { fill: var(--ef-fg-mid); }
+:root body .lm-Menu-item.lm-mod-active .lm-Menu-itemIcon svg [fill] { fill: var(--ef-fg-hi); }
+:root body .lm-Menu-item[data-type='check'].lm-mod-toggled > .lm-Menu-itemIcon::before { color: var(--ef-green); }
+
+/* ── Dialogs ───────────────────────────────────────────────── */
+:root body .jp-Dialog { border: 0; outline: 0; background: var(--jp-dialog-background); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+:root body .jp-Dialog-content { background: var(--ef-bg1); color: var(--ef-fg); border: 1px solid var(--ef-bg3); border-radius: 12px; box-shadow: var(--ef-shadow-raised); padding: 20px 22px; }
+:root body .jp-Dialog-header { color: var(--ef-fg-hi); font-weight: 650; font-size: 16px; letter-spacing: -0.01em; padding: 0 0 12px; background: transparent; }
+:root body .jp-Dialog-body { background: transparent; color: var(--ef-fg); }
+:root body .jp-Dialog-footer { background: transparent; border: 0; padding-top: 14px; gap: 8px; }
+:root body .jp-Dialog-button { border-radius: 7px; padding: 0 16px; height: 30px; border: 1px solid transparent; font-weight: 550; box-shadow: none; }
+:root body .jp-Dialog-button.jp-mod-reject, :root body .jp-Dialog-button.jp-mod-reject.jp-mod-styled { background: var(--ef-bg3); color: var(--ef-fg); border-color: var(--ef-bg5); }
+:root body .jp-Dialog-button.jp-mod-reject:hover { background: var(--ef-bg5); }
+:root body .jp-Dialog-button.jp-mod-accept, :root body .jp-Dialog-button.jp-mod-accept.jp-mod-styled { background: var(--ef-fg); color: var(--ef-bg-dim); }
+:root body .jp-Dialog-button.jp-mod-accept:hover { background: var(--ef-fg-hi); }
+:root body .jp-Dialog-button.jp-mod-warn, :root body .jp-Dialog-button.jp-mod-warn.jp-mod-styled { background: #B85C60; color: #F6EBE3; }
+:root body .jp-Dialog-button.jp-mod-warn:hover { background: #C96A6C; }
+:root body .jp-Dialog-button:focus-visible { outline: 2px solid var(--ef-focus); outline-offset: 2px; }
+:root body .jp-Dialog-input, :root body .jp-Dialog-body input { background: var(--ef-bg-dim); color: var(--ef-fg); border: 1px solid var(--ef-bg3); border-radius: 7px; padding: 6px 10px; }
+:root body .jp-Dialog-body input:focus { border-color: var(--ef-blue); outline: none; box-shadow: 0 0 0 2px rgba(127,187,179,.2); }
+:root body .jp-Dialog-checkbox, :root body .jp-Dialog-body input[type='checkbox'] { accent-color: var(--ef-green); }
+
+/* ── Generic buttons & inputs ──────────────────────────────── */
+:root body .jp-Button, :root body .jp-mod-styled.jp-mod-accept, :root body button.jp-mod-styled {
+  border-radius: 7px; font-weight: 550; box-shadow: none;
+}
+:root body .jp-mod-styled.jp-mod-accept, :root body .jp-Button.jp-mod-accept { background: var(--ef-fg); color: var(--ef-bg-dim); border: 1px solid transparent; }
+:root body .jp-mod-styled.jp-mod-accept:hover { background: var(--ef-fg-hi); }
+:root body .jp-mod-styled.jp-mod-reject { background: var(--ef-bg3); color: var(--ef-fg); border: 1px solid var(--ef-bg5); }
+:root body .jp-mod-styled.jp-mod-warn { background: #B85C60; color: #F6EBE3; }
+:root body .jp-InputGroup, :root body .jp-InputGroup input, :root body input.jp-mod-styled, :root body .jp-mod-styled input[type='text'], :root body .jp-mod-styled textarea, :root body textarea.jp-mod-styled {
+  background: var(--ef-bg-dim); color: var(--ef-fg); border: 1px solid var(--ef-bg3); border-radius: 7px; box-shadow: none;
+}
+:root body .jp-InputGroup input { border: 0; background: transparent; }
+:root body .jp-InputGroup:focus-within, :root body input.jp-mod-styled:focus, :root body textarea.jp-mod-styled:focus { border-color: var(--ef-blue); box-shadow: 0 0 0 2px rgba(127,187,179,.18); outline: none; }
+:root body input::placeholder, :root body textarea::placeholder { color: var(--ef-grey); }
+:root body select, :root body .jp-HTMLSelect select, :root body select.jp-mod-styled { background-color: var(--ef-bg-dim); color: var(--ef-fg); border: 1px solid var(--ef-bg3); border-radius: 7px; }
+:root body select:hover:not(:focus), :root body .jp-HTMLSelect select:hover { background-color: var(--ef-bg-dim2); border-color: var(--ef-bg5); }
+:root body select option { background: var(--ef-bg1); color: var(--ef-fg); }
+:root body input[type='checkbox'], :root body input[type='radio'] { accent-color: var(--ef-green); }
+:root body .jp-switch-track { background: var(--ef-bg3); border-radius: 99px; }
+
+/* ── Completer, tooltips, popups ───────────────────────────── */
+:root body .jp-Completer, :root body .jp-Tooltip, :root body .jp-Inspector-default-content {
+  background: var(--ef-glass); color: var(--ef-fg); border: 1px solid var(--ef-glass-border); border-radius: 9px;
+  box-shadow: var(--ef-shadow-raised); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+:root body .jp-Completer-list { background: transparent; }
+:root body .jp-Completer-item { color: var(--ef-fg); border-radius: 6px; margin: 1px 3px; }
+:root body .jp-Completer-item:hover { background: var(--ef-hover-strong); }
+:root body .jp-Completer-item.jp-mod-active { background: var(--ef-selected); color: var(--ef-fg-hi); box-shadow: inset 0 0 0 1px var(--ef-selected-line); }
+:root body .jp-Completer-item .jp-Completer-monogram { color: var(--ef-bg-dim); border-radius: 4px; font-weight: 700; }
+:root body .jp-Completer-item .jp-Completer-typeExtended, :root body .jp-Completer-item .jp-Completer-type { color: var(--ef-muted); }
+:root body .jp-Completer-item .jp-Completer-match { color: var(--ef-yellow); font-weight: 700; }
+:root body .jp-Completer-docpanel { background: transparent; border-left: 1px solid var(--ef-glass-border); color: var(--ef-fg); }
+:root body .jp-Tooltip-content, :root body .jp-Tooltip .jp-RenderedText { background: transparent; }
+:root body .jp-Notebook-ExecutionIndicator-tooltip { background: var(--ef-glass); border: 1px solid var(--ef-glass-border); border-radius: 8px; color: var(--ef-fg); }
+
+/* ── Notifications (toasts) ────────────────────────────────── */
+:root body .Toastify__toast, :root body .jp-toast-container .Toastify__toast {
+  background: var(--ef-glass); color: var(--ef-fg); border: 1px solid var(--ef-glass-border); border-radius: 10px;
+  box-shadow: var(--ef-shadow-raised); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+:root body .Toastify__toast--success { border-left: 3px solid var(--ef-green); }
+:root body .Toastify__toast--error { border-left: 3px solid var(--ef-red); }
+:root body .Toastify__toast--warning { border-left: 3px solid var(--ef-yellow); }
+:root body .Toastify__toast--info { border-left: 3px solid var(--ef-blue); }
+:root body .jp-toast-button { background: var(--ef-bg3); color: var(--ef-fg); border-radius: 6px; border: 0; }
+:root body .jp-toast-button:hover { background: var(--ef-bg5); }
+:root body .jp-toast-button.jp-mod-accept { background: var(--ef-fg); color: var(--ef-bg-dim); }
+:root body .jp-toast-button.jp-mod-accept:hover { background: var(--ef-fg-hi); }
+:root body .jp-toast-message a, :root body .jp-toast-link { color: var(--ef-blue); }
+:root body .jp-Notification-List { background: var(--ef-bg1); }
+:root body .jp-Notification-Header { background: transparent; border-bottom: 1px solid var(--ef-bg2); }
+
+/* ── Document search (Ctrl+F) ──────────────────────────────── */
+:root body .jp-DocumentSearch-overlay { background: var(--ef-glass); border: 1px solid var(--ef-glass-border); border-radius: 10px; box-shadow: var(--ef-shadow-raised); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+:root body .jp-DocumentSearch-overlay-row { background: transparent; }
+:root body .jp-DocumentSearch-input-wrapper { background: var(--ef-bg-dim); border: 1px solid var(--ef-bg3); border-radius: 7px; }
+:root body .jp-DocumentSearch-input-wrapper:focus-within { border-color: var(--ef-blue); }
+:root body .jp-DocumentSearch-input, :root body .jp-DocumentSearch-input-wrapper input { background: transparent; color: var(--ef-fg); }
+:root body .jp-DocumentSearch-input-button-off, :root body .jp-DocumentSearch-filter-button { background: transparent; border-radius: 5px; }
+:root body .jp-DocumentSearch-input-button-on, :root body .jp-DocumentSearch-filter-button-enabled { background: rgba(127,187,179,.22); box-shadow: inset 0 0 0 1px rgba(127,187,179,.5); border-radius: 5px; }
+:root body .jp-DocumentSearch-input-button-off:hover, :root body .jp-DocumentSearch-filter-button:hover, :root body .jp-DocumentSearch-overlay button:not(:disabled):hover { background: var(--ef-hover-strong); }
+:root body .jp-DocumentSearch-overlay button:not(:disabled):active { background: var(--ef-selected); }
+:root body .jp-DocumentSearch-search-status, :root body .jp-DocumentSearch-index-counter { color: var(--ef-muted); }
+:root body .jp-DocumentSearch-regex-error { color: var(--ef-red); }
+:root body .jp-DocumentSearch-replace-button-wrapper { border-radius: 6px; }
+:root body .jp-DocumentSearch-replace-button { background: var(--ef-bg3); color: var(--ef-fg); }
+:root body .jp-DocumentSearch-footer { background: transparent; }
+:root body .jp-DocumentSearch-toggle-wrapper { background: transparent; }
+/* matches highlighted in rendered output */
+:root body .jp-search-match, :root body mark.jp-search-match, :root body .jp-DocumentSearch-match { background: rgba(219, 188, 127, 0.28); color: inherit; border-radius: 2px; }
+:root body .jp-search-selected-match, :root body .jp-DocumentSearch-match-selected { background: var(--ef-yellow); color: var(--ef-bg-dim); }
+
+/* ── Launcher ──────────────────────────────────────────────── */
+:root body .jp-Launcher { background: var(--ef-bg); }
+:root body .jp-Launcher-content { padding: 32px 32px 72px; }
+:root body .jp-Launcher-sectionTitle { color: var(--ef-fg-hi); font-weight: 650; border-bottom: 1px solid var(--ef-bg2); letter-spacing: -0.01em; }
+:root body .jp-LauncherCard { background: var(--ef-bg1); color: var(--ef-fg); border: 1px solid var(--ef-bg2); border-radius: 10px; box-shadow: none; transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease; }
+:root body .jp-LauncherCard:hover { background: var(--ef-bg2); border-color: var(--ef-bg5); box-shadow: var(--ef-shadow-soft); transform: translateY(-2px); }
+:root body .jp-LauncherCard:focus-visible { outline: 1px solid var(--ef-focus); outline-offset: 2px; }
+:root body .jp-LauncherCard-label { color: var(--ef-fg); }
+:root body .jp-LauncherCard[data-category='Console'] .jp-LauncherCard-noKernelIcon { color: var(--ef-blue); }
+:root body .jp-Launcher-kernelIcon svg, :root body .jp-LauncherCard-icon svg { filter: saturate(.8); }
+
+/* ── Settings editor ───────────────────────────────────────── */
+:root body .jp-SettingsPanel, :root body .jp-SettingEditor, :root body .jp-SettingsPanel .jp-SettingsForm { background: var(--ef-bg); color: var(--ef-fg); }
+:root body .jp-PluginList { background: var(--ef-bg1); border-right: 1px solid var(--ef-bg2); }
+:root body .jp-PluginList-entry { color: var(--ef-fg-mid); border-radius: 6px; margin: 0 6px; }
+:root body .jp-PluginList-entry.jp-mod-selected { background: var(--ef-selected); color: var(--ef-fg-hi); box-shadow: inset 0 0 0 1px var(--ef-selected-line); }
+:root body .jp-PluginList .jp-SelectedIndicator { background: var(--ef-blue); }
+:root body .jp-PluginList-entry-label { color: inherit; }
+:root body .jp-SettingsHeader { background: transparent; border-bottom: 1px solid var(--ef-bg2); }
+:root body .jp-SettingsHeader-title, :root body .jp-SettingsHeader h1 { color: var(--ef-fg-hi); }
+:root body .jp-SettingsHeader-description, :root body .jp-FormGroup-description, :root body .jp-SettingsHeader-description p { color: var(--ef-muted); }
+:root body .jp-FormGroup-fieldLabel, :root body .jp-FormGroup-content label { color: var(--ef-fg); }
+:root body .jp-FormGroup-content { color: var(--ef-fg); }
+:root body .jp-FormGroup-content fieldset { border-color: var(--ef-bg3); }
+:root body .jp-FormGroup-content .jp-modifiedIndicator { background: var(--ef-yellow); }
+:root body .jp-FormGroup-content .jp-inputFieldWrapper > input, :root body .jp-FormGroup-content input[type='text'], :root body .jp-FormGroup-content input[type='number'], :root body .jp-FormGroup-content textarea {
+  background: var(--ef-bg-dim); color: var(--ef-fg); border: 1px solid var(--ef-bg3); border-radius: 7px;
+}
+:root body .jp-FormGroup-content input:focus, :root body .jp-FormGroup-content textarea:focus, :root body .jp-FormGroup-content select:focus { border-color: var(--ef-blue); outline: none; box-shadow: 0 0 0 2px rgba(127,187,179,.18); }
+:root body .jp-FormGroup-content .jp-inputFieldWrapper > select > option { background: var(--ef-bg1); }
+:root body .jp-Shortcuts-Row, :root body .jp-Shortcuts-TopNav, :root body .jp-Shortcuts-HeaderRow, :root body .jp-Shortcuts-Input { background: var(--ef-bg); color: var(--ef-fg); }
+:root body .jp-Shortcuts-Row:hover .jp-Shortcuts-ShortcutContainer, :root body .jp-Shortcuts-ShortcutContainer:hover { background: var(--ef-bg2); }
+:root body .jp-Shortcuts-ShortcutKeysContainer kbd, :root body .jp-Shortcuts-Key { background: var(--ef-bg1); }
+:root body .jp-Licenses-Bundles .lm-TabBar-tab.lm-mod-current, :root body .jp-Licenses-Grid.jp-RenderedHTMLCommon tr.jp-mod-selected, :root body .jp-Licenses-Grid.jp-RenderedHTMLCommon .jp-mod-selected code { background: var(--ef-selected); color: var(--ef-fg-hi); }
+:root body .jp-Licenses-Bundles .lm-TabBar-tab.lm-mod-current label { background-color: var(--ef-fg-hi); }
+:root body .jp-JSONEditor-host, :root body #json-setting-editor, :root body .jp-SettingsRawEditor { background: var(--ef-bg-dim); }
+:root body .jp-sortable-table th { background: var(--ef-bg1); color: var(--ef-fg-mid); }
+:root body .jp-sortable-table-tr > th:hover { background: var(--ef-bg2); }
+:root body .jp-MetadataForm, :root body .jp-NotebookTools .jp-Collapse-header { background: var(--ef-bg1); color: var(--ef-fg-mid); }
+:root body .jp-Collapse-header { border-color: var(--ef-bg2); }
+:root body .jp-CSVViewer-toolbar, :root body .jp-CSVViewer .jp-Toolbar { background: var(--ef-bg); }
+:root body .jp-LineFormSearch input, :root body .jp-lineFormSearch input { background: var(--ef-bg-dim); color: var(--ef-fg); }
+:root body .jp-lineFormButtonIcon { background: var(--ef-fg); }
+:root body .jp-lineFormButtonIcon svg [fill] { fill: var(--ef-bg-dim); }
+
+/* ── Modal command palette (Ctrl+Shift+C) ──────────────────── */
+:root body .jp-ModalCommandPalette {
+  background: var(--ef-glass); border: 1px solid var(--ef-glass-border); border-radius: 12px; padding: 6px;
+  box-shadow: var(--ef-shadow-raised); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+:root body .jp-ModalCommandPalette .lm-CommandPalette { background: transparent; }
+:root body .jp-ModalCommandPalette .lm-CommandPalette-search { padding: 2px 2px 6px; }
+:root body .lm-CommandPalette-wrapper, :root body .lm-CommandPalette-wrapper:focus-within {
+  height: 34px; padding: 0 10px; background: var(--ef-bg-dim); border: 0; border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--ef-bg3);
+}
+:root body .lm-CommandPalette-wrapper:focus-within { box-shadow: inset 0 0 0 1px var(--ef-blue), 0 0 0 2px rgba(127, 187, 179, .18); }
+:root body .lm-CommandPalette-input { box-shadow: none; outline: none; border: 0; }
+:root body .jp-SearchIconGroup { background: transparent; color: var(--ef-muted); top: 6px; right: 8px; }
+
+:root body .jp-DocumentSearch-input { border: 0; outline: none; box-shadow: none; background: transparent; color: var(--ef-fg); }
+:root body .jp-DocumentSearch-input-wrapper { padding: 0 6px; }

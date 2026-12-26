@@ -1,0 +1,48 @@
+# Everforest Dark Medium for matplotlib.
+# Use:  plt.style.use("/path/to/jlab-theme/matplotlib/nthx.mplstyle")
+# or copy to matplotlib.get_configdir()/stylelib/ and use plt.style.use("nthx").
+# (hex colours have no leading '#': in style files '#' starts a comment)
+
+figure.facecolor: 2D353B
+figure.edgecolor: 2D353B
+savefig.facecolor: 2D353B
+savefig.edgecolor: 2D353B
+figure.dpi: 110
+figure.figsize: 7.5, 3.8
+
+axes.facecolor: 232A2E
+axes.edgecolor: 475258
+axes.labelcolor: D3C6AA
+axes.titlecolor: E0D2B2
+axes.titleweight: 600
+axes.titlesize: 13
+axes.labelsize: 11
+axes.linewidth: 0.9
+axes.grid: True
+axes.axisbelow: True
+axes.spines.top: False
+axes.spines.right: False
+axes.prop_cycle: cycler('color', ['7FBBB3', 'E69875', 'A7C080', 'D699B6', 'DBBC7F', 'E67E80', '83C092', '9DA9A0'])
+
+grid.color: 475258
+grid.alpha: 0.55
+grid.linewidth: 0.7
+
+text.color: D3C6AA
+xtick.color: 9DA9A0
+ytick.color: 9DA9A0
+xtick.labelcolor: B8BBAE
+ytick.labelcolor: B8BBAE
+
+lines.linewidth: 2
+patch.edgecolor: 2D353B
+
+legend.frameon: True
+legend.facecolor: 343F44
+legend.edgecolor: 475258
+legend.labelcolor: D3C6AA
+legend.framealpha: 0.95
+
+font.family: sans-serif
+font.sans-serif: Segoe UI, Inter, DejaVu Sans
+font.monospace: IosevkaTerm Nerd Font, IosevkaTerm NF, DejaVu Sans Mono

@@ -1,0 +1,72 @@
+/*
+ * Base: page, selection, focus, scrollbars, motion.
+ * Selector convention: every component rule starts with `:root body`.
+ * JupyterLab 4.1+ scopes its own rules as `.jp-ThemedContainer .x` (older 4.x: unscoped) and
+ * injects them AFTER this file. `:root` weighs exactly like that scope class and `body` adds one
+ * type selector, so we win on merit across 4.x without !important. (A plain `body .x` loses to
+ * the scoped rules; `body.jp-ThemedContainer` would not match on JupyterLab 4.0-4.2.)
+ */
+
+html { background: var(--ef-frame, #181825); color-scheme: dark; }  /* no white flash before JupyterLab boots */
+
+:root body {
+  background: var(--ef-frame);
+  color: var(--jp-ui-font-color1);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Selection ─────────────────────────────────────────────── */
+:root body ::selection { background: var(--ef-selection); color: inherit; }
+
+/* ── Keyboard focus: one thin warm ring everywhere ─────────── */
+:root body :focus-visible { outline: 1px solid var(--ef-focus); outline-offset: -1px; }
+/* ...but not on JupyterLab's big container widgets, which take focus programmatically
+   (a ring around the notebook panel / dialog backdrop / whole page is just noise) */
+:root body .jp-Notebook :focus-visible, :root body .cm-editor :focus-visible, :root body .cm-content:focus-visible,
+:root body .lm-Widget:focus-visible:not(.jp-ToolbarButtonComponent):not(button):not(input):not(select):not(textarea),
+:root body .jp-Dialog:focus-visible, :root body .jp-Dialog-content:focus-visible, :root body .jp-MainAreaWidget:focus-visible,
+:root body .jp-NotebookPanel:focus-visible, :root body .jp-Terminal:focus-visible, :root body .jp-LabShell:focus-visible,
+:root body .lm-MenuBar:focus-visible, :root body .lm-MenuBar-item:focus-visible, :root body .lm-Menu:focus-visible,
+:root body .lm-DockPanel:focus-visible, :root body .jp-DirListing-content:focus-visible, :root body .jp-Cell:focus-visible,
+:root body .lm-TabBar:focus-visible, :root body .lm-TabBar-tab:focus-visible { outline: none; }
+:root body .jp-SideBar .lm-TabBar-tab:focus-visible, :root body .lm-DockPanel-tabBar .lm-TabBar-tab:focus-visible { outline: 1px solid var(--ef-focus); outline-offset: -2px; }
+
+/* ── Scrollbars (the `theme-scrollbars` setting is enabled by the installer; these
+      rules cover Firefox and areas that bypass it) ─────────────── */
+:root body * { scrollbar-width: thin; scrollbar-color: rgba(133, 146, 137, .34) transparent; }
+:root body ::-webkit-scrollbar { width: 12px; height: 12px; }
+:root body ::-webkit-scrollbar-track { background: transparent; }
+:root body ::-webkit-scrollbar-corner { background: transparent; }
+:root body ::-webkit-scrollbar-thumb {
+  background: rgba(133, 146, 137, .30);
+  border: 3px solid transparent; background-clip: padding-box; border-radius: 99px;
+}
+:root body ::-webkit-scrollbar-thumb:hover { background: rgba(167, 192, 128, .48); background-clip: padding-box; }
+:root body ::-webkit-scrollbar-thumb:active { background: rgba(167, 192, 128, .62); background-clip: padding-box; }
+:root body .lm-ScrollBar-thumb { background: rgba(133, 146, 137, .34); border-radius: 99px; }
+:root body .lm-ScrollBar-thumb:hover, :root body .lm-ScrollBar-thumb.lm-mod-active { background: rgba(167, 192, 128, .5); }
+:root body .lm-DataGrid-scrollCorner, :root body .lm-DataGrid-scrollCorner::after { background-color: var(--ef-bg1); }
+
+/* ── Small controls that every panel shares ────────────────── */
+:root body kbd, :root body .jp-RenderedHTMLCommon kbd {
+  background: var(--ef-bg1); color: var(--ef-fg); border: 1px solid var(--ef-bg3);
+  border-bottom-width: 2px; border-radius: 5px; padding: .05em .4em;
+  font-family: var(--jp-code-font-family); font-size: .86em; box-shadow: none;
+}
+
+/* Spinner (Jupyter orange -> aqua) */
+:root body .jp-SpinnerContent { background: conic-gradient(from 0deg, transparent 10%, var(--ef-aqua)); }
+:root body .jp-SpinnerContent::before { background: var(--ef-aqua); }
+:root body .jp-SpinnerContent::after { background: var(--ef-bg); }
+:root body .jp-Spinner { background: var(--ef-bg); }
+
+/* ── Motion: short, quiet, and off when the OS asks ─────────── */
+:root body .jp-ToolbarButtonComponent, :root body .jp-Button, :root body .lm-TabBar-tab, :root body .jp-DirListing-item,
+:root body .lm-MenuBar-item, :root body .lm-Menu-item, :root body .jp-SideBar .lm-TabBar-tab, :root body .jp-StatusBar-Item,
+:root body .jp-AccordionPanel-title, :root body .jp-DirListing-headerItem, :root body .lm-CommandPalette-item {
+  transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root body * , :root body *::before, :root body *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

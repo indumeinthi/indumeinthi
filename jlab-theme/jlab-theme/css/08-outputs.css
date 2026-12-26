@@ -1,0 +1,98 @@
+/* Cell outputs: streams, errors, ANSI colours, DataFrames, JSON, images, widgets, charts. */
+
+:root body .jp-OutputArea-output { color: var(--ef-fg); }
+:root body .jp-OutputArea-child { margin: 2px 0; }
+:root body .jp-RenderedText { color: var(--ef-fg); }
+:root body .jp-RenderedText pre, :root body .jp-OutputArea-output pre { font-family: var(--jp-code-font-family); font-size: var(--jp-code-font-size); line-height: var(--jp-code-line-height); color: var(--ef-fg); background: transparent; border: 0; padding: 0; }
+:root body .jp-OutputArea-output.jp-RenderedText { padding: 4px 8px; }
+
+/* stderr + tracebacks */
+:root body .jp-OutputArea-output[data-mime-type='application/vnd.jupyter.stderr'] {
+  background: var(--jp-rendermime-error-background); border-left: 2px solid var(--ef-red); border-radius: 0 6px 6px 0;
+}
+:root body .jp-OutputArea-output[data-mime-type='application/vnd.jupyter.error'] { background: var(--jp-rendermime-error-background); border-radius: 6px; padding: 6px 8px; }
+:root body .jp-OutputArea-output[data-mime-type='application/vnd.jupyter.error'] pre { padding: 0; }
+
+/* scrolled output: soft inner edge instead of a harsh black shadow */
+:root body .jp-CodeCell.jp-mod-outputsScrolled .jp-Cell-outputArea::after { box-shadow: inset 0 0 8px 1px rgba(10, 14, 16, .45); }
+:root body .jp-CodeCell.jp-mod-outputsScrolled .jp-OutputArea-output { border-radius: 6px; }
+
+/* ── ANSI palette (Windows Terminal scheme) ─────────────────── */
+:root body .jp-RenderedText pre .ansi-black-fg   { color: #6F7D75; }  /* #475258 is too dim as text; bg stays exact */
+:root body .jp-RenderedText pre .ansi-red-fg     { color: #E67E80; }
+:root body .jp-RenderedText pre .ansi-green-fg   { color: #A7C080; }
+:root body .jp-RenderedText pre .ansi-yellow-fg  { color: #DBBC7F; }
+:root body .jp-RenderedText pre .ansi-blue-fg    { color: #7FBBB3; }
+:root body .jp-RenderedText pre .ansi-magenta-fg { color: #D699B6; }
+:root body .jp-RenderedText pre .ansi-cyan-fg    { color: #83C092; }
+:root body .jp-RenderedText pre .ansi-white-fg   { color: #D3C6AA; }
+:root body .jp-RenderedText pre .ansi-black-intense-fg   { color: #859289; }
+:root body .jp-RenderedText pre .ansi-red-intense-fg     { color: #F08F91; }
+:root body .jp-RenderedText pre .ansi-green-intense-fg   { color: #B8D190; }
+:root body .jp-RenderedText pre .ansi-yellow-intense-fg  { color: #E8CB91; }
+:root body .jp-RenderedText pre .ansi-blue-intense-fg    { color: #93CBC3; }
+:root body .jp-RenderedText pre .ansi-magenta-intense-fg { color: #E3AAC4; }
+:root body .jp-RenderedText pre .ansi-cyan-intense-fg    { color: #96D0A4; }
+:root body .jp-RenderedText pre .ansi-white-intense-fg   { color: #E0D2B2; }
+:root body .jp-RenderedText pre .ansi-black-bg   { background-color: #475258; }
+:root body .jp-RenderedText pre .ansi-red-bg     { background-color: #E67E80; color: #232A2E; }
+:root body .jp-RenderedText pre .ansi-green-bg   { background-color: #A7C080; color: #232A2E; }
+:root body .jp-RenderedText pre .ansi-yellow-bg  { background-color: #DBBC7F; color: #232A2E; }
+:root body .jp-RenderedText pre .ansi-blue-bg    { background-color: #7FBBB3; color: #232A2E; }
+:root body .jp-RenderedText pre .ansi-magenta-bg { background-color: #D699B6; color: #232A2E; }
+:root body .jp-RenderedText pre .ansi-cyan-bg    { background-color: #83C092; color: #232A2E; }
+:root body .jp-RenderedText pre .ansi-white-bg   { background-color: #D3C6AA; color: #232A2E; }
+:root body .jp-RenderedText pre .ansi-black-intense-bg   { background-color: #56635F; }
+:root body .jp-RenderedText pre .ansi-red-intense-bg     { background-color: #F08F91; color: #232A2E; }
+:root body .jp-RenderedText pre .ansi-green-intense-bg   { background-color: #B8D190; color: #232A2E; }
+:root body .jp-RenderedText pre .ansi-yellow-intense-bg  { background-color: #E8CB91; color: #232A2E; }
+:root body .jp-RenderedText pre .ansi-blue-intense-bg    { background-color: #93CBC3; color: #232A2E; }
+:root body .jp-RenderedText pre .ansi-magenta-intense-bg { background-color: #E3AAC4; color: #232A2E; }
+:root body .jp-RenderedText pre .ansi-cyan-intense-bg    { background-color: #96D0A4; color: #232A2E; }
+:root body .jp-RenderedText pre .ansi-white-intense-bg   { background-color: #E0D2B2; color: #232A2E; }
+:root body .jp-RenderedText pre .ansi-default-inverse-fg { color: #232A2E; }
+:root body .jp-RenderedText pre .ansi-default-inverse-bg { background-color: #D3C6AA; }
+:root body .jp-RenderedText pre .ansi-yellow-bg.ansi-yellow-fg { color: #232A2E; }
+
+/* ── DataFrames / HTML tables in outputs ─────────────────────── */
+:root body .jp-OutputArea-output .dataframe, :root body .jp-OutputArea-output table.dataframe { color: var(--ef-fg); border: 0; font-size: 13px; margin: 6px 0; }
+:root body .jp-OutputArea-output table { border-collapse: separate; border-spacing: 0; }
+:root body .jp-OutputArea-output table.dataframe thead th, :root body .jp-OutputArea-output table thead th { text-align: right; color: var(--ef-fg-hi); }
+:root body .jp-OutputArea-output table.dataframe tbody th { background: transparent; color: var(--ef-muted); font-weight: 500; text-align: right; border-right: 1px solid var(--ef-bg3); border-bottom-color: var(--ef-bg2); }
+:root body .jp-OutputArea-output table.dataframe td { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--jp-code-font-family); font-size: 13px; }
+:root body .jp-OutputArea-output table.dataframe[border] { border: 0; }
+
+/* ── JSON, images, plots ───────────────────────────────────── */
+:root body .jp-RenderedJSON, :root body .jp-RenderedJSON .CodeMirror, :root body .jp-RenderedJSON .jp-JSONEditor-host { background: transparent; color: var(--ef-fg); font-family: var(--jp-code-font-family); font-size: var(--jp-code-font-size); }
+:root body .jp-RenderedJSON .cm-string, :root body .jp-RenderedJSON .cm-string-2 { color: var(--ef-green); }
+:root body .jp-RenderedJSON .cm-number { color: var(--ef-blue); }
+:root body .jp-RenderedJSON .cm-property, :root body .jp-RenderedJSON .cm-atom { color: var(--ef-yellow); }
+:root body .jp-OutputArea-output img, :root body .jp-RenderedImage img { border: 1px solid var(--ef-bg2); border-radius: 7px; }
+:root body .jp-RenderedImage img { background: transparent; }
+:root body .jp-OutputArea-output .vega-embed summary { background: var(--ef-bg2); color: var(--ef-fg); border: 1px solid var(--ef-bg3); box-shadow: none; border-radius: 6px; }
+:root body .jp-OutputArea-output .vega-embed .vega-actions { background: var(--ef-bg1); border: 1px solid var(--ef-bg3); border-radius: 8px; }
+:root body .jp-OutputArea-output .vega-embed .vega-actions a { color: var(--ef-fg); }
+:root body .jp-OutputArea-output .vega-embed .vega-actions a:hover { background: var(--ef-bg2); color: var(--ef-fg-hi); }
+:root body .jp-OutputArea-output .vega-embed .vega-actions::before, :root body .jp-OutputArea-output .vega-embed .vega-actions::after { display: none; }
+
+/* ── ipywidgets (they derive from --jp-* already; polish the rest) ── */
+:root body .jupyter-widgets, :root body .widget-inline-hbox, :root body .widget-hbox, :root body .widget-vbox { color: var(--ef-fg); }
+:root body .jupyter-widgets.jupyter-button { border-radius: 6px; background: var(--ef-bg2); color: var(--ef-fg); box-shadow: none; border: 1px solid var(--ef-bg3); }
+:root body .jupyter-widgets.jupyter-button:hover:enabled { background: var(--ef-bg3); }
+:root body .jupyter-widgets.jupyter-button.mod-success { background: var(--ef-green); color: var(--ef-bg-dim); border-color: transparent; }
+:root body .jupyter-widgets.jupyter-button.mod-info { background: var(--ef-blue); color: var(--ef-bg-dim); border-color: transparent; }
+:root body .jupyter-widgets.jupyter-button.mod-warning { background: var(--ef-yellow); color: var(--ef-bg-dim); border-color: transparent; }
+:root body .jupyter-widgets.jupyter-button.mod-danger { background: var(--ef-red); color: var(--ef-bg-dim); border-color: transparent; }
+:root body .jupyter-widgets .widget-label, :root body .jupyter-widgets.widget-label { color: var(--ef-fg-mid); }
+:root body .jupyter-widgets .widget-text input, :root body .jupyter-widgets.widget-text input, :root body .jupyter-widgets .widget-dropdown select, :root body .jupyter-widgets.widget-dropdown select {
+  background: var(--ef-bg-dim); color: var(--ef-fg); border: 1px solid var(--ef-bg3); border-radius: 6px; box-shadow: none;
+}
+:root body .jupyter-widgets .widget-text input:focus, :root body .jupyter-widgets.widget-dropdown select:focus { border-color: var(--ef-blue); }
+:root body .jupyter-widgets .progress { background: var(--ef-bg2); border-radius: 99px; box-shadow: none; }
+:root body .jupyter-widgets .progress-bar { background: var(--ef-aqua); }
+:root body .jupyter-widgets .progress-bar-success { background: var(--ef-green); }
+:root body .jupyter-widgets .slider .noUi-connect, :root body .jupyter-widgets .noUi-connect { background: var(--ef-blue); }
+:root body .jupyter-widgets .noUi-target { background: var(--ef-bg2); border-color: var(--ef-bg3); box-shadow: none; }
+:root body .jupyter-widgets .noUi-handle { background: var(--ef-fg); border: 0; box-shadow: 0 1px 4px rgba(10,14,16,.5); }
+:root body .jupyter-widgets input[type='checkbox'] { accent-color: var(--ef-green); }
+:root body .jupyter-widgets .widget-slider .slider-container .ui-slider { background: var(--ef-bg3); }

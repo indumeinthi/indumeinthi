@@ -1,0 +1,29 @@
+/*
+ * Effects & knobs.
+ * A browser page cannot be transparent to your desktop (that needs OS-level acrylic like Windows
+ * Terminal's). What CSS *can* do — and what is done here — is translucent floating surfaces
+ * with backdrop blur (menus, popups, completer, toasts, search, cell toolbar, dialogs' scrim).
+ *
+ * To soften/disable glass globally, uncomment:
+ *   :root:root, body { --ef-glass: #181825; }
+ *   :root body .lm-Menu, :root body .jp-Completer { backdrop-filter: none; }
+ */
+
+/* Browsers without backdrop-filter get an opaque fallback. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root:root, body { --ef-glass: #181825; }
+}
+
+/* Menus appear softly (user-triggered motion only). */
+@keyframes nthx-pop { from { opacity: 0; transform: translateY(-3px) scale(.985); } to { opacity: 1; transform: none; } }
+:root body .lm-Menu { animation: nthx-pop 110ms ease-out; transform-origin: top left; }
+:root body .jp-Dialog-content { animation: nthx-pop 140ms ease-out; transform-origin: center; }
+@media (prefers-reduced-motion: reduce) { :root body .lm-Menu, :root body .jp-Dialog-content { animation: none; } }
+
+/* High-contrast / forced-colours users keep the platform palette. */
+@media (forced-colors: active) {
+  :root body .jp-DirListing-item.jp-mod-selected, :root body .lm-Menu-item.lm-mod-active { outline: 2px solid Highlight; }
+}
+
+/* Print: let Jupyter's own print styles handle it on a light background. */
+@media print { html, body { background: #fff !important; } }

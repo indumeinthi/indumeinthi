@@ -1,0 +1,26 @@
+{
+  "@jupyterlab/apputils-extension:themes": {
+    "theme": "JupyterLab Dark",
+    "adaptive-theme": false,
+    "theme-scrollbars": true
+  },
+  "@jupyterlab/apputils-extension:notification": {
+    "fetchNews": "false",
+    "checkForUpdates": false
+  },
+  "@jupyterlab/terminal-extension:plugin": {
+    "fontFamily": "\"IosevkaTerm Nerd Font\", \"IosevkaTerm NF\", \"Nthx Mono\", \"JetBrainsMono Nerd Font\", \"Cascadia Code\", Consolas, monospace",
+    "fontSize": 13,
+    "lineHeight": 1.2,
+    "theme": "inherit",
+    "cursorBlink": true,
+    "scrollback": 10000
+  },
+  "@jupyterlab/notebook-extension:tracker": {
+    "codeCellConfig": { "lineNumbers": true, "matchBrackets": true },
+    "scrollPastEnd": true
+  },
+  "@jupyterlab/fileeditor-extension:plugin": {
+    "editorConfig": { "lineNumbers": true, "matchBrackets": true }
+  }
+}

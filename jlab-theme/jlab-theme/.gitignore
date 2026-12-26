@@ -1,0 +1,7 @@
+dist/
+tests/out/
+tests/.jcfg/
+tests/fixtures/
+tests/node_modules/
+tests/.pid
+tests/.jlab.log

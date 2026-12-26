@@ -1,0 +1,66 @@
+/* CodeMirror 6 — notebook cells, file editor, console prompt, settings JSON editors. */
+:root body .cm-editor, :root body .jp-CodeMirrorEditor, :root body .cm-scroller, :root body .cm-content {
+  font-family: var(--jp-code-font-family); font-size: var(--jp-code-font-size); line-height: var(--jp-code-line-height);
+  font-variant-ligatures: normal; font-feature-settings: "calt" 1, "liga" 1;  /* Iosevka ligatures: => != -> <= */
+}
+:root body .cm-editor { color: var(--ef-fg); background: transparent; }
+:root body .jp-FileEditor .cm-editor, :root body .jp-FileEditor { background: var(--ef-bg-dim); }
+:root body .cm-editor.cm-focused { outline: none; }
+:root body .cm-content { caret-color: var(--jp-editor-cursor-color); padding: var(--jp-code-padding) 0; }
+:root body .cm-line { padding: 0 8px; }
+:root body .cm-cursor, :root body .cm-dropCursor { border-left: 2px solid var(--jp-editor-cursor-color); }
+
+/* gutters */
+:root body .cm-gutters { background: transparent; color: var(--ef-bg5); border-right: 1px solid var(--ef-bg2); }
+:root body .cm-gutter { background: transparent; }
+:root body .cm-lineNumbers .cm-gutterElement { padding: 0 8px 0 10px; font-size: 12.5px; color: var(--ef-bg5); }
+:root body .cm-activeLineGutter { background: transparent; color: var(--ef-muted); }
+:root body .cm-foldGutter .cm-gutterElement { color: var(--ef-grey); }
+:root body .cm-foldGutter .cm-gutterElement:hover { color: var(--ef-fg-hi); }
+:root body .cm-foldPlaceholder { background: var(--ef-bg2); border: 1px solid var(--ef-bg3); color: var(--ef-muted); border-radius: 4px; padding: 0 5px; }
+
+/* current line, selection, matches */
+:root body .cm-activeLine { background: rgba(211, 198, 170, 0.045); }
+:root body .jp-InputArea-editor .cm-activeLine { background: rgba(211, 198, 170, 0.04); }
+:root body .cm-editor:not(.cm-focused) .cm-activeLine { background: transparent; }
+:root body .cm-selectionBackground, :root body .cm-content ::selection { background: var(--jp-editor-selected-background); }
+:root body .cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground { background: var(--jp-editor-selected-focused-background); }
+:root body .cm-selectionMatch { background: rgba(219, 188, 127, 0.20); border-radius: 2px; }
+:root body .cm-searchMatch { background: rgba(219, 188, 127, 0.28); outline: 1px solid rgba(219, 188, 127, .45); border-radius: 2px; }
+:root body .cm-searchMatch.cm-searchMatch-selected { background: var(--ef-yellow); color: var(--ef-bg-dim); outline-color: var(--ef-yellow); }
+:root body .cm-matchingBracket, :root body .cm-editor.cm-focused .cm-matchingBracket { background: rgba(131, 192, 146, 0.22); color: var(--ef-fg-hi) !important; outline: 1px solid rgba(131, 192, 146, .55); border-radius: 2px; }
+:root body .cm-nonmatchingBracket { background: rgba(230, 126, 128, 0.22); color: var(--ef-red) !important; border-radius: 2px; }
+:root body .cm-trailingSpace, :root body .cm-highlightSpace { background-image: radial-gradient(circle at 50% 55%, rgba(133,146,137,.45) 20%, transparent 5%); }
+:root body .cm-placeholder { color: var(--ef-grey); }
+:root body .cm-lintRange-error { background-image: none; text-decoration: underline wavy var(--ef-red); text-underline-offset: 3px; }
+:root body .cm-lintRange-warning { background-image: none; text-decoration: underline wavy var(--ef-yellow); text-underline-offset: 3px; }
+:root body .cm-indentation-marker, :root body .cm-indent-markers::before { --indent-marker-bg-color: rgba(133, 146, 137, 0.20); --indent-marker-active-bg-color: rgba(133, 146, 137, 0.5); }
+
+/* syntax: variables cover most tokens (01-tokens.css); these catch the rest */
+:root body .cm-editor .tok-comment, :root body .cm-editor .cm-comment { font-style: italic; }
+:root body .cm-editor .tok-keyword, :root body .cm-editor .tok-controlKeyword { color: var(--ef-purple); }
+:root body .cm-editor .tok-typeName, :root body .cm-editor .tok-className { color: var(--ef-yellow); }
+:root body .cm-editor .tok-function, :root body .cm-editor .tok-definition { color: var(--ef-green); }
+:root body .cm-editor .tok-bool, :root body .cm-editor .tok-null { color: var(--ef-blue); }
+:root body .cm-editor .tok-heading { color: var(--ef-blue); font-weight: 650; }
+:root body .cm-editor .tok-strong { font-weight: 700; color: var(--ef-fg-hi); }
+:root body .cm-editor .tok-emphasis { font-style: italic; }
+:root body .cm-editor .tok-link, :root body .cm-editor .tok-url { color: var(--ef-blue); }
+:root body .cm-editor .tok-invalid { color: var(--ef-red); }
+
+/* in-editor panels (CodeMirror search/goto) and tooltips */
+:root body .cm-panels { background: var(--ef-bg1); color: var(--ef-fg); border-color: var(--ef-bg3); }
+:root body .cm-panels input, :root body .cm-panels .cm-textfield { background: var(--ef-bg-dim); color: var(--ef-fg); border: 1px solid var(--ef-bg3); border-radius: 5px; }
+:root body .cm-panels button { background: var(--ef-bg2); color: var(--ef-fg); border: 1px solid var(--ef-bg3); border-radius: 5px; background-image: none; }
+:root body .cm-panels button:hover { background: var(--ef-bg3); }
+:root body .cm-tooltip { background: var(--ef-glass); color: var(--ef-fg); border: 1px solid var(--ef-glass-border); border-radius: 8px; box-shadow: var(--ef-shadow-raised); }
+:root body .cm-tooltip-autocomplete > ul > li[aria-selected] { background: var(--ef-selected); color: var(--ef-fg-hi); }
+:root body .cm-tooltip.cm-tooltip-lint { background: var(--ef-glass); }
+
+/* remote collaborators */
+:root body .jp-CodeMirrorEditor .cm-ySelectionCaret { border-left-color: currentColor; }
+:root body .jp-CollaboratorCursor-hover { color: var(--ef-bg-dim); }
+:root body .jp-GhostText { color: var(--ef-grey); }
+
+/* editor rulers + minimap */
+:root body .jp-Notebook-minimap, :root body .jp-FileEditor-minimap { opacity: .8; }

@@ -1,0 +1,271 @@
+/*
+ * Design tokens
+ * -------------
+ * Palette = Everforest Dark Medium (winThemeEverForest.json) + the two frame colours
+ * from the Obsidian theme. Everything below is expressed through JupyterLab's own
+ * public variables so every built-in component, extension and widget follows.
+ *
+ * IMPORTANT: JupyterLab injects its theme <style> AFTER custom.css, and that theme
+ * declares the same variables on `:root`. Equal specificity + later source = theirs wins.
+ * We therefore declare ours on `body` (a descendant of :root, so it always shadows the
+ * inherited value; JupyterLab's terminal reads from body) AND on `:root:root` (higher
+ * specificity) — whichever element a consumer reads, it sees our value.
+ */
+
+:root:root,
+body,
+.jp-ThemedContainer {
+  color-scheme: dark;
+
+  /* ── Palette ─────────────────────────────────────────────── */
+  --ef-frame-deep: #11111B;       /* window frame, focused  (Obsidian/Terminal) */
+  --ef-frame: #181825;            /* chrome: menubar, activity bars, status bar */
+  --ef-bg-dim: #232A2E;
+  --ef-bg-dim2: #293136;
+  --ef-bg: #2D353B;
+  --ef-bg1: #343F44;
+  --ef-bg2: #3D484D;
+  --ef-bg3: #475258;
+  --ef-bg4: #4F585E;
+  --ef-bg5: #56635F;
+  --ef-fg: #D3C6AA;
+  --ef-fg-hi: #E0D2B2;
+  --ef-fg-mid: #B8BBAE;
+  --ef-muted: #9DA9A0;
+  --ef-grey: #859289;
+  --ef-red: #E67E80;
+  --ef-orange: #E69875;
+  --ef-yellow: #DBBC7F;
+  --ef-green: #A7C080;
+  --ef-aqua: #83C092;
+  --ef-blue: #7FBBB3;
+  --ef-purple: #D699B6;
+
+  /* interaction washes (from the Obsidian theme) */
+  --ef-hover: rgba(211, 198, 170, 0.055);
+  --ef-hover-strong: rgba(211, 198, 170, 0.09);
+  --ef-selected: rgba(211, 198, 170, 0.095);
+  --ef-selected-line: rgba(211, 198, 170, 0.34);
+  --ef-focus: rgba(211, 198, 170, 0.60);
+  --ef-selection: rgba(127, 187, 179, 0.24);
+  --ef-scrim: rgba(18, 22, 24, 0.72);
+  --ef-glass: rgba(24, 24, 37, 0.82);               /* translucent menus/popups */
+  --ef-glass-border: rgba(211, 198, 170, 0.16);
+  --ef-shadow-soft: 0 5px 18px rgba(20, 25, 27, 0.16);
+  --ef-shadow-raised: 0 10px 30px rgba(20, 25, 27, 0.30);
+
+  /* ── Typography (override these two lines to restyle everything) ── */
+  --nthx-font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", "Noto Sans", sans-serif;
+  --nthx-font-mono: "Nthx Mono", "IosevkaTerm Nerd Font", "Nthx Mono Alt", "JetBrainsMono Nerd Font", "Cascadia Code", Consolas, "DejaVu Sans Mono", monospace;
+  --nthx-measure: 50rem;          /* max line length of rendered Markdown prose; `none` to disable */
+
+  --jp-ui-font-family: var(--nthx-font-ui);
+  --jp-content-font-family: var(--nthx-font-ui);
+  --jp-code-font-family-default: var(--nthx-font-mono);
+  --jp-code-font-family: var(--nthx-font-mono);
+  --jp-cell-prompt-font-family: var(--nthx-font-mono);
+  --jp-datagrid-font-family: var(--nthx-font-ui);
+  --jp-ui-font-size1: 13px;
+  --jp-content-font-size1: 16px;
+  --jp-code-font-size: 14px;
+  --jp-code-line-height: 1.5;
+  --jp-code-padding: 6px;
+  --jp-content-line-height: 1.6;
+  --jp-content-heading-line-height: 1.35;
+  --jp-content-heading-font-weight: 650;
+  --jp-content-heading-margin-top: 1.65rem;
+  --jp-content-heading-margin-bottom: .55rem;
+  --jp-datagrid-font-size: 13px;
+  --jp-border-radius: 6px;
+  --jp-cell-padding: 5px;
+  --jp-cell-prompt-width: 72px;
+  --jp-statusbar-height: 26px;
+  --jp-code-cursor-width0: 2px;
+
+  /* ── Surfaces: 0 content · 1 panels · 2 raised/hover · 3 pressed · 4 emphasis ── */
+  --jp-layout-color0: var(--ef-bg);
+  --jp-layout-color1: var(--ef-bg1);
+  --jp-layout-color2: var(--ef-bg2);
+  --jp-layout-color3: var(--ef-bg3);
+  --jp-layout-color4: var(--ef-bg4);
+  --jp-inverse-layout-color0: var(--ef-fg-hi);
+  --jp-inverse-layout-color1: var(--ef-fg);
+  --jp-inverse-layout-color2: var(--ef-fg-mid);
+  --jp-inverse-layout-color3: #B3BAAE;     /* default icon colour */
+  --jp-inverse-layout-color4: var(--ef-grey);
+
+  --jp-ui-font-color0: var(--ef-fg-hi);
+  --jp-ui-font-color1: var(--ef-fg);
+  --jp-ui-font-color2: var(--ef-muted);
+  --jp-ui-font-color3: var(--ef-grey);
+  --jp-ui-inverse-font-color0: var(--ef-bg-dim);
+  --jp-ui-inverse-font-color1: rgba(35, 42, 46, .88);
+  --jp-ui-inverse-font-color2: rgba(35, 42, 46, .6);
+  --jp-ui-inverse-font-color3: rgba(35, 42, 46, .4);
+  --jp-content-font-color0: var(--ef-fg);
+  --jp-content-font-color1: var(--ef-fg);
+  --jp-content-font-color2: var(--ef-fg-mid);
+  --jp-content-font-color3: var(--ef-muted);
+  --jp-content-link-color: var(--ef-blue);
+  --jp-content-link-hover-color: var(--ef-aqua);
+  --jp-content-link-visited-color: var(--ef-purple);
+
+  --jp-border-color0: var(--ef-bg3);
+  --jp-border-color1: var(--ef-bg3);
+  --jp-border-color2: var(--ef-bg2);
+  --jp-border-color3: var(--ef-bg1);
+  --jp-inverse-border-color: var(--ef-grey);
+
+  /* ── Brand (blue-aqua), accent (green) and status colours ── */
+  --jp-brand-color0: #5A8F88;
+  --jp-brand-color1: var(--ef-blue);
+  --jp-brand-color2: #A4D0C7;
+  --jp-brand-color3: #C3DDD7;
+  --jp-brand-color4: #E1EEEB;
+  --jp-accent-color0: #6E8F63;
+  --jp-accent-color1: var(--ef-green);
+  --jp-accent-color2: #B8CC91;
+  --jp-accent-color3: #D9E5C4;
+  --jp-warn-color0: var(--ef-orange);
+  --jp-warn-color1: var(--ef-yellow);
+  --jp-warn-color2: #E8D19F;
+  --jp-warn-color3: #F1E5C9;
+  --jp-error-color0: #C96A6C;
+  --jp-error-color1: var(--ef-red);
+  --jp-error-color2: #ECA0A0;
+  --jp-error-color3: #F3C7C7;
+  --jp-success-color0: #66814D;
+  --jp-success-color1: var(--ef-green);
+  --jp-success-color2: #C0D39F;
+  --jp-success-color3: #E0E9D0;
+  --jp-info-color0: #5A8F88;
+  --jp-info-color1: var(--ef-blue);
+  --jp-info-color2: #A4D0C7;
+  --jp-info-color3: #D5E8E3;
+
+  /* dialog + toolbar buttons: primary = warm cream (as Obsidian's --interactive-accent) */
+  --jp-accept-color-normal: var(--ef-fg);
+  --jp-accept-color-hover: var(--ef-fg-hi);
+  --jp-accept-color-active: #C2B593;
+  --jp-accept-color-foreground: var(--ef-bg-dim);
+  --jp-accept-outline-color: var(--ef-fg-hi);
+  --jp-reject-color-normal: var(--ef-bg3);
+  --jp-reject-color-hover: var(--ef-bg5);
+  --jp-reject-color-active: var(--ef-bg2);
+  --jp-reject-color-foreground: var(--ef-fg);
+  --jp-reject-outline-color: var(--ef-bg5);
+  --jp-warn-color-normal: #B85C60;
+  --jp-warn-color-hover: #C96A6C;
+  --jp-warn-color-active: #9A4A4E;
+  --jp-warn-color-foreground: #F6EBE3;
+  --jp-warn-outline-color: var(--ef-red);
+
+  --jp-focus-outline-color: var(--ef-focus);
+  --jp-focus-outline-width: 1px;
+
+  /* ── Notebook cells ── */
+  --jp-cell-editor-background: var(--ef-bg-dim);
+  --jp-cell-editor-border-color: var(--ef-bg2);
+  --jp-cell-editor-box-shadow: none;
+  --jp-cell-editor-active-background: var(--ef-bg-dim2);
+  --jp-cell-editor-active-border-color: var(--ef-blue);
+  --jp-cell-inprompt-font-color: var(--ef-blue);
+  --jp-cell-outprompt-font-color: var(--ef-orange);
+  --jp-cell-prompt-not-active-font-color: var(--ef-grey);
+  --jp-notebook-select-background: rgba(211, 198, 170, 0.04);
+  --jp-notebook-multiselected-color: rgba(127, 187, 179, 0.13);
+  --jp-notebook-padding: 12px;
+  --jp-cell-collapser-width: 6px;
+  --jp-cell-collapser-not-active-hover-opacity: 1;
+
+  /* ── Editors (CodeMirror 6) ── */
+  --jp-editor-cursor-color: var(--ef-blue);
+  --jp-editor-selected-background: rgba(127, 187, 179, 0.16);
+  --jp-editor-selected-focused-background: rgba(127, 187, 179, 0.30);
+
+  --jp-mirror-editor-keyword-color: var(--ef-purple);
+  --jp-mirror-editor-atom-color: var(--ef-blue);
+  --jp-mirror-editor-number-color: var(--ef-blue);
+  --jp-mirror-editor-def-color: var(--ef-green);
+  --jp-mirror-editor-variable-color: var(--ef-fg);
+  --jp-mirror-editor-variable-2-color: var(--ef-aqua);
+  --jp-mirror-editor-variable-3-color: var(--ef-yellow);
+  --jp-mirror-editor-punctuation-color: var(--ef-muted);
+  --jp-mirror-editor-property-color: var(--ef-yellow);
+  --jp-mirror-editor-operator-color: var(--ef-aqua);
+  --jp-mirror-editor-comment-color: var(--ef-grey);
+  --jp-mirror-editor-string-color: var(--ef-green);
+  --jp-mirror-editor-string-2-color: var(--ef-orange);
+  --jp-mirror-editor-meta-color: var(--ef-orange);
+  --jp-mirror-editor-builtin-color: var(--ef-orange);
+  --jp-mirror-editor-bracket-color: var(--ef-muted);
+  --jp-mirror-editor-tag-color: var(--ef-red);
+  --jp-mirror-editor-attribute-color: var(--ef-yellow);
+  --jp-mirror-editor-header-color: var(--ef-blue);
+  --jp-mirror-editor-quote-color: var(--ef-green);
+  --jp-mirror-editor-link-color: var(--ef-blue);
+  --jp-mirror-editor-error-color: var(--ef-red);
+  --jp-mirror-editor-hr-color: var(--ef-bg3);
+  --jp-mirror-editor-qualifier-color: var(--ef-muted);
+
+  /* ── Chrome: toolbars, inputs, status bar ── */
+  --jp-toolbar-background: var(--ef-bg);
+  --jp-toolbar-border-color: var(--ef-bg2);
+  --jp-toolbar-box-shadow: none;
+  --jp-toolbar-active-background: var(--ef-bg2);
+  --jp-input-background: var(--ef-bg-dim);
+  --jp-input-hover-background: var(--ef-bg-dim2);
+  --jp-input-active-background: var(--ef-bg-dim);
+  --jp-input-border-color: var(--ef-bg3);
+  --jp-input-active-border-color: var(--ef-blue);
+  --jp-input-active-box-shadow-color: rgba(127, 187, 179, 0.28);
+  --jp-input-box-shadow: none;
+  --jp-dialog-background: var(--ef-scrim);
+  --jp-switch-color: var(--ef-grey);
+  --jp-switch-true-position-color: var(--ef-green);
+
+  /* ── Scrollbars ── */
+  --jp-scrollbar-background-color: var(--ef-bg);
+  --jp-scrollbar-thumb-color: 133, 146, 137;
+  --jp-scrollbar-thumb-radius: 99px;
+
+  /* ── Outputs & rendered content ── */
+  --jp-rendermime-error-background: rgba(230, 126, 128, 0.11);
+  --jp-rendermime-table-row-background: rgba(35, 42, 46, 0.34);
+  --jp-rendermime-table-row-hover-background: rgba(127, 187, 179, 0.10);
+  --jp-search-unselected-match-background-color: rgba(219, 188, 127, 0.28);
+  --jp-search-unselected-match-color: var(--ef-fg-hi);
+  --jp-search-selected-match-background-color: var(--ef-yellow);
+  --jp-search-selected-match-color: var(--ef-bg-dim);
+  --jp-vega-background: var(--ef-fg);
+
+  /* ── Elevation: soft, tinted shadows instead of grey Material ones ── */
+  --jp-shadow-umbra-color: rgba(10, 14, 16, 0.34);
+  --jp-shadow-penumbra-color: rgba(10, 14, 16, 0.24);
+  --jp-shadow-ambient-color: rgba(10, 14, 16, 0.18);
+
+  /* ── Icon accents (file-type icons, launcher) ── */
+  --jp-icon-contrast-color0: var(--ef-purple);
+  --jp-icon-contrast-color1: var(--ef-green);
+  --jp-icon-contrast-color2: var(--ef-red);
+  --jp-icon-contrast-color3: var(--ef-blue);
+  --jp-notebook-icon-color: var(--ef-orange);
+  --jp-json-icon-color: var(--ef-yellow);
+  --jp-jupyter-icon-color: var(--ef-orange);
+  --jp-console-icon-background-color: var(--ef-blue);
+  --jp-console-icon-color: var(--ef-bg-dim);
+  --jp-terminal-icon-background-color: var(--ef-bg3);
+  --jp-terminal-icon-color: var(--ef-fg);
+  --jp-text-editor-icon-color: var(--ef-fg-mid);
+  --jp-inspector-icon-color: var(--ef-aqua);
+
+  /* ── Collaboration cursors and completer type chips ── */
+  --jp-collaborator-color1: #C96A6C; --jp-collaborator-color2: #B98B54; --jp-collaborator-color3: #6E8F63;
+  --jp-collaborator-color4: #5A8F88; --jp-collaborator-color5: #5E8FA0; --jp-collaborator-color6: #A87893;
+  --jp-collaborator-color7: #B8715B;
+  --jp-completer-type-background1: #5A8F88; --jp-completer-type-background2: #B8715B;
+  --jp-completer-type-background3: #6E8F63; --jp-completer-type-background4: #C96A6C;
+  --jp-completer-type-background5: #A87893; --jp-completer-type-background6: #8E7B5E;
+  --jp-completer-type-background7: #B47C97; --jp-completer-type-background8: #6B7A72;
+  --jp-completer-type-background9: #B98B54; --jp-completer-type-background10: #5E8FA0;
+}

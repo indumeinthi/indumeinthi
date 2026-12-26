@@ -1,0 +1,89 @@
+/*
+ * Shell: top bar, menu bar, activity bars, dock tabs, splitters, status bar.
+ * Hierarchy (same as the Obsidian theme):
+ *   frame/chrome  #181825   menu bar, activity bars, tab strip, status bar
+ *   content       #2D353B   active tab, toolbars, notebook
+ *   side panels   #343F44   file browser, outline, palette, ...
+ */
+
+/* ── Top bar + menu bar ────────────────────────────────────── */
+:root body #jp-top-panel, :root body .jp-TopPanel, :root body #jp-menu-panel { background: var(--ef-frame); border-bottom: 1px solid var(--ef-frame-deep); }
+:root body .lm-MenuBar { background: transparent; color: var(--ef-fg-mid); border: 0; box-shadow: none; padding: 0 6px; }
+:root body .lm-MenuBar-item { padding: 4px 10px; border: 0; border-radius: 6px; margin: 2px 1px; line-height: 1.2; }
+:root body .lm-MenuBar-item.lm-mod-active,
+:root body .lm-MenuBar.lm-mod-active .lm-MenuBar-item.lm-mod-active {
+  background: var(--ef-hover-strong); color: var(--ef-fg-hi); box-shadow: none;
+}
+:root body .lm-MenuBar-item:hover { background: var(--ef-hover); color: var(--ef-fg-hi); }
+:root body #jp-MainLogo { filter: saturate(.7) brightness(1.05); }
+:root body .jp-TopBar-item, :root body .jp-TopBar { color: var(--ef-fg-mid); }
+:root body #jp-top-bar.jp-Toolbar { background: transparent; border: 0; border-radius: 0; box-shadow: none; min-height: 0; padding: 0 8px; }
+
+/* ── Activity bars (left & right icon rails) ───────────────── */
+:root body .jp-SideBar.lm-TabBar { background: var(--ef-frame); border: 0; }
+:root body .jp-SideBar.jp-mod-left { border-right: 1px solid var(--ef-frame-deep); }
+:root body .jp-SideBar.jp-mod-right { border-left: 1px solid var(--ef-frame-deep); }
+/* JupyterLab styles these with 3-4 class selectors, hence the long prefixes */
+:root body .jp-SideBar[data-orientation='vertical'] .lm-TabBar-tab,
+:root body .jp-SideBar.lm-TabBar .lm-TabBar-tab:not(.lm-mod-current) {
+  background: transparent; border: 0; border-radius: 8px; margin: 2px 5px; padding: 10px 0;
+  color: var(--ef-fg-mid);
+}
+:root body .jp-SideBar.lm-TabBar .lm-TabBar-tab:hover:not(.lm-mod-current) { background: var(--ef-hover-strong); }
+:root body .jp-SideBar.lm-TabBar .lm-TabBar-tab.lm-mod-current {
+  background: var(--ef-selected); box-shadow: inset 0 0 0 1px var(--ef-selected-line);
+}
+:root body .jp-SideBar .lm-TabBar-tab.lm-mod-current::before, :root body .jp-SideBar .lm-TabBar-tab::before { display: none; }
+:root body .jp-SideBar .lm-TabBar-tabIcon svg [fill] { fill: var(--ef-muted); }
+:root body .jp-SideBar .lm-TabBar-tab.lm-mod-current .lm-TabBar-tabIcon svg [fill] { fill: var(--ef-fg-hi); }
+:root body .jp-SideBar .lm-TabBar-tab:hover .lm-TabBar-tabIcon svg [fill] { fill: var(--ef-fg-hi); }
+
+/* ── Main-area tabs ────────────────────────────────────────── */
+:root body .lm-DockPanel-tabBar.lm-TabBar,
+:root body .jp-LabShell .lm-DockPanel .lm-TabBar { background: var(--ef-frame); border-bottom: 1px solid var(--ef-frame-deep); min-height: 34px; padding: 4px 6px 0; }
+:root body .lm-DockPanel-tabBar .lm-TabBar-tab {
+  background: transparent; color: var(--ef-muted); border: 1px solid transparent; border-bottom: 0;
+  border-radius: 8px 8px 0 0; margin-right: 2px; min-height: 29px; padding: 0 6px 0 10px;
+  font-weight: 500; flex: 0 1 220px;
+}
+:root body .lm-DockPanel-tabBar .lm-TabBar-tab:hover:not(.lm-mod-current) { background: rgba(211, 198, 170, 0.045); color: var(--ef-fg); }
+:root body .lm-DockPanel-tabBar .lm-TabBar-tab.lm-mod-current {
+  background: var(--ef-bg); color: var(--ef-fg-hi); border-color: var(--ef-bg2); min-height: 30px;
+}
+/* current-tab accent: a short blue line instead of JupyterLab's full-width bar */
+:root body .lm-DockPanel-tabBar .lm-TabBar-tab.jp-mod-current::before,
+:root body .lm-DockPanel-tabBar .lm-TabBar-tab.lm-mod-current::before {
+  content: ""; position: absolute; inset: 0 14px auto 14px; top: -1px; height: 2px; width: auto;
+  background: var(--ef-blue); border-radius: 0 0 2px 2px; opacity: .9;
+}
+:root body .lm-TabBar-tabIcon svg [fill] { fill-opacity: .95; }
+:root body .lm-TabBar-tabCloseIcon, :root body .lm-TabBar-tabCloseIcon svg { color: var(--ef-grey); }
+:root body .lm-TabBar-tab:hover .lm-TabBar-tabCloseIcon svg [fill], :root body .lm-TabBar-tabCloseIcon:hover svg [fill] { fill: var(--ef-red); }
+:root body .lm-TabBar-addButton { color: var(--ef-muted); border-radius: 6px; }
+:root body .lm-TabBar-addButton:hover { background: var(--ef-hover-strong); }
+:root body .lm-DockPanel-overlay, :root body .lm-TabBar-tab.lm-mod-dragging { background: rgba(127, 187, 179, 0.12); border: 1px solid rgba(127, 187, 179, 0.45); border-radius: 8px; }
+:root body .lm-DockPanel-overlay { box-shadow: none; }
+:root body .jp-mod-dirty .lm-TabBar-tabCloseIcon::before, :root body .lm-TabBar-tab.jp-mod-dirty .lm-TabBar-tabCloseIcon:not(:hover)::before { color: var(--ef-yellow); }
+
+/* ── Splitters ─────────────────────────────────────────────── */
+:root body .lm-SplitPanel-handle { background: transparent; }
+:root body .lm-SplitPanel-handle::after { background: var(--ef-frame-deep); }
+:root body .lm-SplitPanel-handle:hover::after, :root body .lm-SplitPanel-handle:active::after { background: var(--ef-blue); }
+:root body .lm-SplitPanel[data-orientation='horizontal'] > .lm-SplitPanel-handle:hover::after { width: 2px; }
+:root body .jp-LabShell > .lm-SplitPanel > .lm-SplitPanel-handle::after { opacity: 1; }
+:root body #jp-main-dock-panel .lm-DockPanel-widget, :root body .lm-DockPanel-widget { border-top: 0; }
+:root body .jp-MainAreaWidget { background: var(--ef-bg); }
+
+/* ── Status bar ────────────────────────────────────────────── */
+:root body #jp-main-statusbar, :root body .jp-StatusBar-Widget { background: var(--ef-frame); color: var(--ef-muted); }
+:root body #jp-main-statusbar { border-top: 1px solid var(--ef-frame-deep); font-size: 12px; }
+:root body .jp-StatusBar-Item, :root body .jp-StatusBar-TextItem, :root body .jp-StatusBar-GroupItem { color: var(--ef-muted); }
+:root body .jp-StatusBar-Item { border-radius: 5px; margin: 2px 1px; }
+:root body .jp-StatusBar-Item.jp-mod-highlighted:hover, :root body .jp-mod-clicked, :root body .jp-StatusBar-Item:hover { background: var(--ef-hover-strong); color: var(--ef-fg-hi); }
+:root body #jp-main-statusbar .jp-mod-selected, :root body #jp-main-statusbar .jp-mod-selected .jp-StatusBar-TextItem { background: var(--ef-selected); color: var(--ef-fg-hi); }
+:root body .jp-StatusBar-HoverItem { background: var(--ef-glass); border: 1px solid var(--ef-glass-border); border-radius: 8px; box-shadow: var(--ef-shadow-raised); color: var(--ef-fg); }
+:root body .jp-Statusbar-ProgressBar-progress-bar { background: var(--ef-bg2); border-radius: 99px; }
+:root body .jp-Statusbar-ProgressBar-progress-bar > div { background: var(--ef-aqua); border-radius: 99px; }
+
+/* The gaps around the main dock show the page background: keep them in the frame colour */
+:root body #jp-main-content-panel, :root body #jp-main-dock-panel, :root body .jp-LabShell, :root body .lm-DockPanel { background: var(--ef-frame); }

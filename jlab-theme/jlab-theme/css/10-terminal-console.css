@@ -1,0 +1,29 @@
+/* Terminal (xterm.js), code console, log console. */
+
+/* The terminal background/foreground/cursor come from JupyterLab's `inherit` theme which reads
+   --jp-layout-color0 / --jp-ui-font-color0 / --jp-editor-cursor etc. from <body> (see 01-tokens.css). */
+:root body .jp-Terminal { background: var(--ef-bg); padding: 10px 6px 4px 14px; }
+:root body .jp-Terminal .xterm, :root body .jp-Terminal .xterm-viewport, :root body .jp-Terminal .xterm-screen { background-color: var(--ef-bg) !important; }
+:root body .jp-Terminal .xterm .xterm-viewport { overflow-y: auto; }
+:root body .jp-Terminal .xterm .xterm-screen canvas { border: 0 !important; }
+:root body .jp-Terminal .xterm-decoration-overview-ruler { opacity: .6; }
+:root body .xterm .composition-view { background: var(--ef-bg2); color: var(--ef-fg-hi); }
+:root body .xterm .xterm-accessibility-tree { color: transparent; }
+:root body .jp-Terminal .xterm-dom-renderer-owner-1 .xterm-rows { font-variant-ligatures: none; }
+:root body .xterm .xterm-char-measure-element { font-variant-ligatures: none; }
+
+/* Code console */
+:root body .jp-CodeConsole { background: var(--ef-bg); }
+:root body .jp-CodeConsole-content { background: var(--ef-bg); }
+:root body .jp-CodeConsole-input { background: var(--ef-bg1); border-top: 1px solid var(--ef-bg2); box-shadow: none; padding: 6px 0; }
+:root body .jp-CodeConsole-promptCell { background: transparent; }
+:root body .jp-CodeConsole-promptCell .jp-InputArea-editor { background: var(--ef-bg-dim); }
+:root body .jp-CodeConsole .jp-CodeConsole-banner { color: var(--ef-grey); }
+:root body .jp-CodeConsole-split.lm-SplitPanel .lm-SplitPanel-handle::after { background: var(--ef-bg2); }
+:root body .jp-CodeConsole-content .jp-Cell { background: transparent; }
+:root body .jp-CodeConsole-content .jp-Cell.jp-mod-active .jp-Collapser { background: var(--ef-blue); }
+:root body .jp-CodeConsole-content .jp-Cell .jp-Collapser:hover { background: var(--ef-aqua); }
+
+/* Log console */
+:root body .jp-LogConsole { background: var(--ef-bg); }
+:root body .jp-LogConsoleStatusItem.jp-mod-selected, :root body .jp-LogConsoleStatusItem.jp-mod-selected .jp-StatusBar-TextItem { background: var(--ef-selected); color: var(--ef-fg-hi); }

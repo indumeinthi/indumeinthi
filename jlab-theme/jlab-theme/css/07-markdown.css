@@ -1,0 +1,111 @@
+/*
+ * Rendered Markdown and HTML (notebook markdown cells, Markdown viewer, help, rich outputs).
+ * Values mirror the Obsidian theme: heading colours h1..h6 = red/orange/yellow/green/blue/purple,
+ * sizes 2.05/1.62/1.32/1.12/1/.92em, weight 650, tight tracking, 1.6 line height.
+ */
+:root body .jp-RenderedHTMLCommon, :root body .jp-RenderedMarkdown {
+  color: var(--ef-fg); font-family: var(--jp-content-font-family); font-size: var(--jp-content-font-size1);
+  line-height: var(--jp-content-line-height); padding-right: 12px;
+}
+
+/* ── Headings ──────────────────────────────────────────────── */
+:root body .jp-RenderedHTMLCommon h1, :root body .jp-RenderedHTMLCommon h2, :root body .jp-RenderedHTMLCommon h3,
+:root body .jp-RenderedHTMLCommon h4, :root body .jp-RenderedHTMLCommon h5, :root body .jp-RenderedHTMLCommon h6 {
+  font-weight: 650; line-height: 1.3; letter-spacing: -0.025em; margin: 1.5rem 0 .55rem;
+}
+:root body .jp-RenderedHTMLCommon > :first-child { margin-top: .3rem; }
+:root body .jp-RenderedHTMLCommon h1 { color: var(--ef-red);    font-size: 2.05em; }
+:root body .jp-RenderedHTMLCommon h2 { color: var(--ef-orange); font-size: 1.62em; }
+:root body .jp-RenderedHTMLCommon h3 { color: var(--ef-yellow); font-size: 1.32em; }
+:root body .jp-RenderedHTMLCommon h4 { color: var(--ef-green);  font-size: 1.12em; }
+:root body .jp-RenderedHTMLCommon h5 { color: var(--ef-blue);   font-size: 1em; }
+:root body .jp-RenderedHTMLCommon h6 { color: var(--ef-purple); font-size: .92em; }
+:root body .jp-RenderedHTMLCommon h1 + h2 { margin-top: .9rem; }
+:root body .jp-RenderedHTMLCommon .jp-InternalAnchorLink { color: var(--ef-grey); opacity: 0; margin-left: .4em; text-decoration: none; }
+:root body .jp-RenderedHTMLCommon :is(h1,h2,h3,h4,h5,h6):hover .jp-InternalAnchorLink { opacity: .8; }
+
+/* ── Prose ─────────────────────────────────────────────────── */
+:root body .jp-RenderedHTMLCommon p { margin: 0 0 .85rem; }
+:root body .jp-RenderedMarkdown > :is(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6, hr, details) { max-width: var(--nthx-measure); }
+:root body .jp-RenderedHTMLCommon strong { color: var(--ef-fg-hi); font-weight: 700; }
+:root body .jp-RenderedHTMLCommon em { color: #D8C9A8; }
+:root body .jp-RenderedHTMLCommon del, :root body .jp-RenderedHTMLCommon s { color: var(--ef-grey); }
+:root body .jp-RenderedHTMLCommon mark { background: rgba(219, 188, 127, 0.25); color: var(--ef-fg-hi); border-radius: 3px; padding: .04em .2em; }
+:root body .jp-RenderedHTMLCommon a { color: var(--ef-blue); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ef-blue) 45%, transparent); text-underline-offset: 3px; }
+:root body .jp-RenderedHTMLCommon a:hover { color: var(--ef-aqua); text-decoration-color: currentColor; }
+:root body .jp-RenderedHTMLCommon a:visited { color: var(--ef-purple); }
+:root body .jp-RenderedHTMLCommon hr { border: 0; border-top: 1px solid var(--ef-bg3); height: 0; margin: 1.8em 0; background: none; }
+:root body .jp-RenderedHTMLCommon sub, :root body .jp-RenderedHTMLCommon sup { line-height: 0; }
+
+/* ── Lists ─────────────────────────────────────────────────── */
+:root body .jp-RenderedHTMLCommon ul, :root body .jp-RenderedHTMLCommon ol { padding-left: 1.7em; margin: 0 0 .85rem; }
+:root body .jp-RenderedHTMLCommon li { margin: .12em 0; }
+:root body .jp-RenderedHTMLCommon li::marker { color: var(--ef-yellow); }
+:root body .jp-RenderedHTMLCommon ul ul, :root body .jp-RenderedHTMLCommon ol ol, :root body .jp-RenderedHTMLCommon ul ol, :root body .jp-RenderedHTMLCommon ol ul { margin-bottom: 0; }
+:root body .jp-RenderedHTMLCommon input[type='checkbox'] { accent-color: var(--ef-green); width: .95em; height: .95em; vertical-align: -.1em; margin-right: .35em; }
+:root body .jp-RenderedHTMLCommon li:has(> input[type='checkbox']) { list-style: none; margin-left: -1.2em; }
+:root body .jp-RenderedHTMLCommon li:has(> input[type='checkbox']:checked) { color: var(--ef-grey); }
+
+/* ── Quotes, details ───────────────────────────────────────── */
+:root body .jp-RenderedHTMLCommon blockquote {
+  margin: 1em 0; padding: .5em 1em; color: #B9BBAA; background: rgba(127, 187, 179, 0.055);
+  border: 0; border-left: 2px solid var(--ef-blue); border-radius: 0 7px 7px 0;
+}
+:root body .jp-RenderedHTMLCommon blockquote > :last-child { margin-bottom: 0; }
+:root body .jp-RenderedHTMLCommon details { background: var(--ef-bg-dim2); border: 1px solid var(--ef-bg2); border-radius: 8px; padding: .5em .9em; margin: 1em 0; }
+:root body .jp-RenderedHTMLCommon summary { cursor: pointer; color: var(--ef-fg-mid); font-weight: 550; }
+:root body .jp-RenderedHTMLCommon details[open] > summary { margin-bottom: .5em; color: var(--ef-fg-hi); }
+
+/* ── Code ──────────────────────────────────────────────────── */
+:root body .jp-RenderedHTMLCommon code, :root body .jp-RenderedHTMLCommon tt { font-family: var(--jp-code-font-family); }
+:root body .jp-RenderedHTMLCommon :not(pre) > code {
+  color: var(--ef-green); background: var(--ef-bg-dim); border: 1px solid rgba(71, 82, 88, 0.7);
+  border-radius: 5px; padding: .08em .36em; font-size: .88em;
+}
+:root body .jp-RenderedHTMLCommon pre {
+  background: var(--ef-bg-dim); color: var(--ef-fg); border: 1px solid var(--ef-bg2); border-radius: 8px;
+  padding: .75em 1em; font-size: 14px; line-height: 1.5; overflow: auto; max-width: 100%;
+}
+:root body .jp-RenderedHTMLCommon pre code { background: transparent; border: 0; padding: 0; color: inherit; font-size: inherit; }
+:root body .jp-RenderedHTMLCommon pre code .hljs-keyword, :root body .jp-RenderedHTMLCommon pre .tok-keyword { color: var(--ef-purple); }
+/* fenced-code highlighting classes produced by JupyterLab's markdown renderer */
+:root body .jp-RenderedHTMLCommon pre .cm-keyword, :root body .jp-RenderedHTMLCommon pre .tok-keyword { color: var(--ef-purple); }
+:root body .jp-RenderedHTMLCommon pre .cm-string, :root body .jp-RenderedHTMLCommon pre .tok-string, :root body .jp-RenderedHTMLCommon pre .cm-string-2 { color: var(--ef-green); }
+:root body .jp-RenderedHTMLCommon pre .cm-number, :root body .jp-RenderedHTMLCommon pre .tok-number { color: var(--ef-blue); }
+:root body .jp-RenderedHTMLCommon pre .cm-comment, :root body .jp-RenderedHTMLCommon pre .tok-comment { color: var(--ef-grey); font-style: italic; }
+:root body .jp-RenderedHTMLCommon pre .cm-def, :root body .jp-RenderedHTMLCommon pre .tok-function { color: var(--ef-green); }
+:root body .jp-RenderedHTMLCommon pre .cm-builtin { color: var(--ef-orange); }
+:root body .jp-RenderedHTMLCommon pre .cm-operator { color: var(--ef-aqua); }
+:root body .jp-RenderedHTMLCommon pre .cm-variable-2, :root body .jp-RenderedHTMLCommon pre .cm-variable { color: var(--ef-fg); }
+
+/* ── Tables ────────────────────────────────────────────────── */
+:root body .jp-RenderedHTMLCommon table { border: 0; border-collapse: separate; border-spacing: 0; margin: 1em 0; font-size: .92em; color: var(--ef-fg); table-layout: auto; background: transparent; }
+:root body .jp-RenderedHTMLCommon thead { background: transparent; border: 0; color: var(--ef-fg-hi); }
+:root body .jp-RenderedHTMLCommon th { background: var(--ef-bg1); border: 0; border-bottom: 1px solid var(--ef-bg3); padding: .45em .9em; font-weight: 650; text-align: left; vertical-align: bottom; }
+:root body .jp-RenderedHTMLCommon td { border: 0; border-bottom: 1px solid var(--ef-bg2); padding: .4em .9em; vertical-align: top; }
+:root body .jp-RenderedHTMLCommon th:first-child { border-top-left-radius: 7px; }
+:root body .jp-RenderedHTMLCommon th:last-child { border-top-right-radius: 7px; }
+:root body .jp-RenderedHTMLCommon tbody tr { background: transparent; }
+:root body .jp-RenderedHTMLCommon tbody tr:nth-child(even) { background: var(--jp-rendermime-table-row-background); }
+:root body .jp-RenderedHTMLCommon tbody tr:nth-child(odd) { background: transparent; }
+:root body .jp-RenderedHTMLCommon tbody tr:hover { background: var(--jp-rendermime-table-row-hover-background); }
+:root body .jp-RenderedHTMLCommon tbody tr:last-child td { border-bottom: 0; }
+:root body .jp-RenderedHTMLCommon tbody tr:last-child td:first-child { border-bottom-left-radius: 7px; }
+:root body .jp-RenderedHTMLCommon tbody tr:last-child td:last-child { border-bottom-right-radius: 7px; }
+
+/* ── Media + math ──────────────────────────────────────────── */
+:root body .jp-RenderedHTMLCommon img, :root body .jp-RenderedImage img, :root body .jp-RenderedSVG svg { border-radius: 7px; max-width: 100%; }
+:root body .jp-RenderedHTMLCommon img { margin: .4em 0; }
+:root body mjx-container { color: var(--ef-fg-hi); }
+:root body .jp-RenderedLatex { color: var(--ef-fg); }
+:root body .jp-RenderedHTMLCommon .MathJax_Display { color: var(--ef-fg-hi); }
+:root body .jp-RenderedHTMLCommon figure { margin: 1em 0; } :root body .jp-RenderedHTMLCommon figcaption { color: var(--ef-muted); font-size: .9em; }
+:root body .jp-RenderedHTMLCommon dt { color: var(--ef-fg-hi); font-weight: 650; } :root body .jp-RenderedHTMLCommon dd { margin-left: 1.4em; color: var(--ef-fg-mid); }
+:root body .jp-RenderedHTMLCommon abbr[title] { text-decoration-color: var(--ef-grey); }
+
+/* Markdown viewer document + Help */
+:root body .jp-MarkdownViewer.jp-RenderedHTMLCommon, :root body .jp-RenderedHTMLCommon.jp-MarkdownViewer { background: var(--ef-bg); padding: 1.2rem 2rem 4rem; }
+:root body .jp-MarkdownViewer > :is(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6) { max-width: var(--nthx-measure); }
+:root body .jp-Help { background: var(--ef-bg); }
+
+:root body .jp-RenderedHTMLCommon pre { margin: 1em 0; }

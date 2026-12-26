@@ -1,0 +1,132 @@
+/*
+ * Side panels: file browser, running sessions, outline, extension manager,
+ * property inspector, debugger, command palette, accordions, trees.
+ */
+:root body .jp-SidePanel, :root body .jp-FileBrowser, :root body .jp-RunningSessions, :root body .jp-TableOfContents,
+:root body .jp-PropertyInspector, :root body .jp-extensionmanager-view, :root body #jp-right-stack > .lm-Widget,
+:root body .jp-SidePanel-content { background: var(--ef-bg1); color: var(--ef-fg); }
+:root body .jp-LabShell .jp-SidePanel { border: 0; }
+:root body #jp-left-stack { border-right: 1px solid var(--ef-frame-deep); }
+:root body #jp-right-stack { border-left: 1px solid var(--ef-frame-deep); }
+
+/* panel headers + accordion titles */
+:root body .jp-SidePanel-toolbar, :root body .jp-SidePanel > .jp-Toolbar { background: transparent; border: 0; box-shadow: none; min-height: 34px; }
+:root body .jp-SidePanel .jp-AccordionPanel-title,
+:root body .lm-AccordionPanel .lm-AccordionPanel-title {
+  background: var(--ef-bg1); color: var(--ef-fg-mid); border: 0; border-top: 1px solid var(--ef-bg2);
+  font-weight: 600; letter-spacing: .01em; text-transform: none; font-size: 12px; box-shadow: none;
+}
+:root body .lm-AccordionPanel .lm-AccordionPanel-title:hover { background: var(--ef-hover); color: var(--ef-fg-hi); }
+:root body .jp-AccordionPanel-title .lm-AccordionPanel-titleCollapser svg [fill] { fill: var(--ef-grey); }
+:root body .lm-AccordionPanel .lm-SplitPanel-handle::after { background: var(--ef-bg2); }
+
+/* ── File browser ──────────────────────────────────────────── */
+:root body .jp-FileBrowser-toolbar.jp-Toolbar { background: transparent; border: 0; box-shadow: none; padding: 6px 8px 2px; }
+:root body .jp-FileBrowser .jp-ToolbarButtonComponent[data-command='launcher:create'],
+:root body .jp-FileBrowser-toolbar .jp-ToolbarButtonComponent[data-command='launcher:create'] {
+  background: var(--ef-fg); color: var(--ef-bg-dim); border-radius: 7px; margin-right: 4px;
+}
+:root body .jp-FileBrowser .jp-ToolbarButtonComponent[data-command='launcher:create']:hover { background: var(--ef-fg-hi); }
+:root body .jp-FileBrowser .jp-ToolbarButtonComponent[data-command='launcher:create'] .jp-icon3[fill],
+:root body .jp-FileBrowser .jp-ToolbarButtonComponent[data-command='launcher:create'] svg [fill] { fill: var(--ef-bg-dim); }
+:root body .jp-FileBrowser .jp-ToolbarButtonComponent[data-command='launcher:create'] .jp-ToolbarButtonComponent-label { color: var(--ef-bg-dim); }
+:root body .jp-FileBrowser .jp-BreadCrumbs { margin: 2px 8px; padding: 2px; border-radius: 7px; }
+:root body .jp-BreadCrumbs-item { border-radius: 5px; }
+:root body .jp-BreadCrumbs-item:hover { background: var(--ef-hover-strong); }
+:root body .jp-BreadCrumbs-item.jp-mod-dropTarget { background: rgba(127,187,179,.18); }
+:root body .jp-BreadCrumbs-home svg [fill], :root body .jp-BreadCrumbs-item svg [fill] { fill: var(--ef-muted); }
+:root body .jp-FileBrowser-filterBox { padding: 0 8px 6px; }
+:root body .jp-FilterBox, :root body .jp-FileBrowser-filterBox .jp-FilterBox { background: var(--ef-bg-dim); border: 1px solid var(--ef-bg3); border-radius: 7px; box-shadow: none; }
+:root body .jp-FilterBox:focus-within { border-color: var(--ef-blue); box-shadow: 0 0 0 2px rgba(127,187,179,.18); }
+:root body .jp-FilterBox .jp-FilterBox-input, :root body .jp-FilterBox input { background: transparent; color: var(--ef-fg); border: 0; box-shadow: none; }
+:root body .jp-FilterBox input::placeholder { color: var(--ef-grey); }
+:root body .jp-SearchIconGroup { background: var(--ef-bg3); color: var(--ef-fg); }
+
+:root body .jp-DirListing { background: transparent; }
+:root body .jp-DirListing-content { background: transparent; }
+:root body .jp-DirListing-header { background: transparent; border: 0; border-bottom: 1px solid var(--ef-bg2); box-shadow: none; color: var(--ef-muted); }
+:root body .jp-DirListing-headerItem { color: var(--ef-muted); font-weight: 500; border-radius: 5px; }
+:root body .jp-DirListing-headerItem:hover { background: var(--ef-hover); color: var(--ef-fg); }
+:root body .jp-DirListing-headerItem.jp-mod-selected { color: var(--ef-fg-hi); font-weight: 600; }
+:root body .jp-DirListing-headerItem .jp-icon-selectable[fill] { fill: var(--ef-muted); }
+:root body .jp-DirListing-resizeHandle { background: var(--ef-bg2); }
+:root body .jp-DirListing-item { color: var(--ef-fg-mid); border: 1px solid transparent; border-radius: 6px; margin: 0 6px; padding: 3px 6px; }
+:root body .jp-DirListing-item:hover:not(.jp-mod-selected) { background: var(--ef-hover); color: var(--ef-fg); }
+/* selection: thin warm outline + faint wash — never a solid accent block (matches the Obsidian tree) */
+:root body .jp-DirListing-item.jp-mod-selected, :root body .jp-DirListing-item.jp-mod-selected:hover,
+:root body .jp-DirListing.jp-mod-selected .jp-DirListing-item.jp-mod-selected {
+  background: var(--ef-selected); color: var(--ef-fg-hi); border-color: var(--ef-selected-line);
+}
+:root body .jp-DirListing-item.jp-mod-selected .jp-DirListing-itemText, :root body .jp-DirListing-item.jp-mod-selected .jp-DirListing-itemModified { color: var(--ef-fg-hi); }
+:root body .jp-DirListing-item .jp-DirListing-itemModified, :root body .jp-DirListing-item .jp-DirListing-itemFileSize { color: var(--ef-grey); }
+:root body .jp-DirListing-item.jp-mod-dropTarget { background: rgba(127,187,179,.16); box-shadow: inset 0 0 0 1px var(--ef-blue); }
+:root body .jp-DirListing-item.jp-mod-running .jp-DirListing-itemIcon::before, :root body .jp-DirListing-item[data-running='true']::before { color: var(--ef-green); }
+:root body .jp-DirListing-item[data-is-dot] { opacity: .6; }
+:root body .jp-DirListing-editor { background: var(--ef-bg-dim); color: var(--ef-fg); border: 1px solid var(--ef-blue); border-radius: 5px; }
+:root body .jp-DirListing.jp-mod-native-drop .jp-DirListing-content { outline: 2px dashed rgba(127,187,179,.5); outline-offset: -4px; border-radius: 8px; }
+:root body .jp-DirListing-itemIcon.jp-MaterialIcon { opacity: .95; }
+
+/* File-type icon colours. JupyterLab ships single-colour SVGs; we tint them per type, and keep the
+   tint on selected rows (JupyterLab would turn them white there). */
+:root body .jp-DirListing-itemIcon[data-icon$=':folder'] [fill], :root body .jp-DirListing-itemIcon [data-icon$=':folder'] [fill], :root body [data-icon='ui-components:folder'] [fill] { fill: var(--ef-yellow); }
+:root body .jp-DirListing-item.jp-mod-selected .jp-icon-selectable[fill], :root body .jp-DirListing-item.jp-mod-selected .jp-icon-selectable-inverse[fill] { fill: var(--ef-fg-hi); }
+:root body [data-icon='ui-components:notebook'] [fill], :root body .jp-DirListing-item.jp-mod-selected [data-icon='ui-components:notebook'] [fill] { fill: var(--ef-orange); }
+:root body [data-icon='ui-components:markdown'] [fill], :root body .jp-DirListing-item.jp-mod-selected [data-icon='ui-components:markdown'] [fill] { fill: var(--ef-purple); }
+:root body [data-icon='ui-components:json'] [fill], :root body .jp-DirListing-item.jp-mod-selected [data-icon='ui-components:json'] [fill] { fill: var(--ef-yellow); }
+:root body [data-icon='ui-components:csv'] [fill], :root body .jp-DirListing-item.jp-mod-selected [data-icon='ui-components:csv'] [fill] { fill: var(--ef-green); }
+:root body [data-icon='ui-components:spreadsheet'] [fill], :root body .jp-DirListing-item.jp-mod-selected [data-icon='ui-components:spreadsheet'] [fill] { fill: var(--ef-green); }
+:root body [data-icon='ui-components:python'] [fill], :root body .jp-DirListing-item.jp-mod-selected [data-icon='ui-components:python'] [fill] { fill: var(--ef-blue); }
+:root body [data-icon='ui-components:yaml'] [fill], :root body .jp-DirListing-item.jp-mod-selected [data-icon='ui-components:yaml'] [fill] { fill: var(--ef-red); }
+:root body [data-icon='ui-components:image'] [fill], :root body .jp-DirListing-item.jp-mod-selected [data-icon='ui-components:image'] [fill] { fill: var(--ef-aqua); }
+:root body [data-icon='ui-components:pdf'] [fill], :root body .jp-DirListing-item.jp-mod-selected [data-icon='ui-components:pdf'] [fill] { fill: var(--ef-red); }
+:root body [data-icon='ui-components:html5'] [fill], :root body .jp-DirListing-item.jp-mod-selected [data-icon='ui-components:html5'] [fill] { fill: var(--ef-orange); }
+:root body [data-icon='ui-components:jupyter'] [fill], :root body .jp-DirListing-item.jp-mod-selected [data-icon='ui-components:jupyter'] [fill] { fill: var(--ef-orange); }
+:root body [data-icon='ui-components:text-editor'] [fill], :root body .jp-DirListing-item.jp-mod-selected [data-icon='ui-components:text-editor'] [fill] { fill: var(--ef-fg-mid); }
+:root body .jp-DirListing-item.jp-mod-selected [data-icon$=':folder'] [fill] { fill: var(--ef-yellow); }
+
+/* ── Running sessions ──────────────────────────────────────── */
+:root body .jp-RunningSessions-item { color: var(--ef-fg-mid); border-radius: 6px; margin: 0 6px; }
+:root body .jp-RunningSessions-item:hover { background: var(--ef-hover); }
+:root body .jp-RunningSessions-item.jp-mod-active { background: var(--ef-selected); box-shadow: inset 0 0 0 1px var(--ef-selected-line); color: var(--ef-fg-hi); }
+:root body .jp-RunningSessions-itemShutdown, :root body .jp-RunningSessions-shutdownAll { color: var(--ef-fg); background: transparent; border-radius: 5px; }
+:root body .jp-RunningSessions-itemShutdown:hover { background: rgba(230,126,128,.18); color: var(--ef-red); }
+:root body .jp-RunningSessions-sectionHeader, :root body .jp-RunningSessions-sectionHeader h2 { background: transparent; color: var(--ef-fg-mid); border-color: var(--ef-bg2); }
+
+/* ── Table of contents / outline ───────────────────────────── */
+:root body .jp-TableOfContents { background: var(--ef-bg1); }
+:root body .jp-TableOfContents-content { background: transparent; }
+:root body .jp-TableOfContents .jp-TableOfContents-header { background: transparent; border-bottom: 1px solid var(--ef-bg2); }
+:root body .jp-TableOfContents-tree .jp-tocItem { border-radius: 5px; color: var(--ef-fg-mid); }
+:root body .jp-tocItem:hover > .jp-tocItem-content, :root body .jp-tocItem-content:hover { background: var(--ef-hover); }
+:root body .jp-tocItem.jp-tocItem-current > .jp-tocItem-content, :root body .jp-tocItem-current { background: var(--ef-selected); color: var(--ef-fg-hi); }
+
+/* ── Extension manager / property inspector / debugger ─────── */
+:root body .jp-extensionmanager-view .jp-extensionmanager-entry, :root body .jp-PluginList-entry { border-radius: 6px; }
+:root body .jp-extensionmanager-entry:hover, :root body .jp-PluginList-entry:hover { background: var(--ef-hover); }
+:root body .jp-extensionmanager-pagination li.active > a { background: var(--ef-fg); color: var(--ef-bg-dim); }
+:root body .jp-PropertyInspector-placeholderContent { color: var(--ef-muted); }
+:root body .jp-DebuggerCallstack-body li.selected, :root body .jp-DebuggerKernelSource-source.jp-mod-selected { background: var(--ef-selected); color: var(--ef-fg-hi); }
+:root body .jp-DebuggerBreakpoint:hover { background: var(--ef-hover); }
+:root body .jp-DebuggerPausedOverlay { background: var(--ef-bg2); box-shadow: var(--ef-shadow-soft); }
+
+/* ── Command palette (sidebar + modal) ─────────────────────── */
+:root body .lm-CommandPalette { background: var(--ef-bg1); color: var(--ef-fg); }
+:root body .lm-CommandPalette-search { background: transparent; padding: 8px; }
+:root body .lm-CommandPalette-wrapper { background: var(--ef-bg-dim); border: 1px solid var(--ef-bg3); border-radius: 7px; box-shadow: none; }
+:root body .lm-CommandPalette-wrapper:focus-within { border-color: var(--ef-blue); }
+:root body .lm-CommandPalette-input { background: transparent; color: var(--ef-fg); }
+:root body .lm-CommandPalette-content { background: transparent; }
+:root body .lm-CommandPalette-header { background: transparent; color: var(--ef-yellow); font-weight: 600; text-transform: none; letter-spacing: .01em; }
+:root body .lm-CommandPalette-item { color: var(--ef-fg-mid); border-radius: 6px; margin: 0 6px; }
+:root body .lm-CommandPalette-item:hover:not(.lm-mod-disabled):not(.lm-mod-active) { background: var(--ef-hover-strong); }
+:root body .lm-CommandPalette-item.lm-mod-active, :root body .lm-CommandPalette-item.lm-mod-active:hover:not(.lm-mod-disabled) {
+  background: var(--ef-selected); color: var(--ef-fg-hi); box-shadow: inset 0 0 0 1px var(--ef-selected-line);
+}
+:root body .lm-CommandPalette-itemShortcut, :root body .lm-CommandPalette-itemCaption { color: var(--ef-grey); }
+:root body .lm-CommandPalette-item.lm-mod-active .lm-CommandPalette-itemShortcut { color: var(--ef-muted); }
+:root body .lm-CommandPalette-itemLabel mark { background: transparent; color: var(--ef-yellow); font-weight: 700; }
+:root body .lm-CommandPalette-emptyMessage { color: var(--ef-muted); }
+
+/* JupyterLab forces the "Yes" button to the error colour with !important, so we must too */
+:root body .jp-extensionmanager-disclaimer-enable { background-color: var(--ef-fg) !important; color: var(--ef-bg-dim) !important; border-radius: 7px; }
+:root body .jp-extensionmanager-disclaimer-disable { background-color: var(--ef-bg3) !important; color: var(--ef-fg) !important; border-radius: 7px; }

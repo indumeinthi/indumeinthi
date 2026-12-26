@@ -1,0 +1,101 @@
+/*
+ * Notebook: toolbar, cells, prompts, collapsers, cell toolbar, selection and edit states.
+ */
+
+/* ── Panel + toolbar ───────────────────────────────────────── */
+:root body .jp-NotebookPanel, :root body .jp-Notebook, :root body .jp-MainAreaWidget > .jp-Toolbar + * { background: var(--ef-bg); }
+:root body .jp-Toolbar { background: var(--ef-bg); border-bottom: 1px solid var(--ef-bg2); box-shadow: none; min-height: 34px; padding: 0 6px; }
+:root body .jp-Toolbar .jp-Toolbar-item { margin: 0; }
+:root body .jp-ToolbarButtonComponent, :root body .jp-Toolbar .jp-ToolbarButtonComponent.jp-mod-minimal {
+  border-radius: 6px; margin: 2px 1px; background: transparent; border: 1px solid transparent; color: var(--ef-fg);
+}
+:root body .jp-ToolbarButtonComponent:hover:not(:disabled), :root body .jp-Button.jp-mod-minimal:hover { background: var(--ef-hover-strong); }
+:root body .jp-ToolbarButtonComponent:active:not(:disabled), :root body .jp-ToolbarButtonComponent.jp-mod-pressed { background: var(--ef-selected); }
+:root body .jp-ToolbarButtonComponent[aria-pressed='true'], :root body .jp-ToolbarButtonComponent.jp-mod-toggled { background: var(--ef-selected); box-shadow: inset 0 0 0 1px var(--ef-selected-line); }
+:root body .jp-ToolbarButtonComponent:disabled, :root body .jp-ToolbarButtonComponent[aria-disabled='true'] { opacity: .38; }
+:root body .jp-Toolbar-kernelName, :root body .jp-Toolbar-kernelStatus { color: var(--ef-muted); }
+:root body .jp-Toolbar-kernelName:hover { color: var(--ef-fg-hi); background: var(--ef-hover); border-radius: 6px; }
+:root body .jp-Toolbar-spacer { background: transparent; }
+:root body .jp-Toolbar-item .jp-HTMLSelect.jp-DefaultStyle select, :root body .jp-Toolbar .jp-HTMLSelect select {
+  background: transparent; color: var(--ef-fg); border: 1px solid transparent; border-radius: 6px; height: 26px; font-size: 13px;
+}
+:root body .jp-Toolbar .jp-HTMLSelect select:hover { background: var(--ef-hover-strong); }
+:root body .jp-Toolbar-item .jp-ToolbarLabelComponent { background: var(--ef-bg2); color: var(--ef-fg); border-radius: 5px; }
+:root body .jp-Toolbar-kernelStatus svg [fill] { fill: var(--ef-muted); }
+:root body .jp-Toolbar-kernelStatus .jp-StatusItem-busy svg [fill], :root body [data-status='busy'] svg [fill] { fill: var(--ef-yellow); }
+
+/* ── Cells ─────────────────────────────────────────────────── */
+:root body .jp-Notebook { padding: 10px 14px 28px 6px; }
+:root body .jp-Notebook .jp-Cell { padding: var(--jp-cell-padding); margin: 3px 0; border-radius: 9px; border: 0; background: transparent; }
+:root body .jp-Notebook .jp-Cell.jp-mod-selected { background: var(--jp-notebook-select-background); }
+:root body .jp-Notebook .jp-Cell.jp-mod-multiSelected, :root body .jp-Notebook .jp-Cell.jp-mod-multiSelected.jp-mod-selected { background: var(--jp-notebook-multiselected-color); }
+:root body .jp-Notebook .jp-Cell.jp-mod-dropTarget, :root body .jp-Notebook .jp-Cell.jp-mod-dropSource { border-radius: 9px; }
+:root body .jp-Notebook .jp-Cell.jp-mod-dropTarget { box-shadow: 0 -2px 0 0 var(--ef-blue); }
+:root body .jp-Notebook .jp-Cell.jp-mod-dropTarget.jp-mod-drop-below { box-shadow: 0 2px 0 0 var(--ef-blue); }
+:root body .jp-Notebook.jp-mod-commandMode .jp-Cell.jp-mod-active.jp-mod-selected,
+:root body .jp-Notebook.jp-mod-editMode .jp-Cell.jp-mod-active { background: rgba(211, 198, 170, 0.035); }
+
+/* the active cell is already marked by its rail + wash; JupyterLab's extra focus ring is noise */
+:root body .jp-Notebook .jp-Cell:focus-visible, :root body .jp-Notebook .jp-Cell:focus { box-shadow: none; outline: none; }
+:root body .jp-Notebook .jp-RenderedMarkdown { border-color: transparent; }
+
+/* collapser: thin rail, blue in command mode, green while editing */
+:root body .jp-Collapser { border-radius: 99px; background: transparent; width: var(--jp-cell-collapser-width); min-width: var(--jp-cell-collapser-width); flex: 0 0 var(--jp-cell-collapser-width); margin-right: 4px; opacity: 1; }
+:root body .jp-Collapser-child { background: transparent; border-radius: 99px; opacity: 1; }
+:root body .jp-Notebook .jp-Cell.jp-mod-selected .jp-Collapser { background: var(--ef-bg3); }
+:root body .jp-Notebook .jp-Cell.jp-mod-active .jp-Collapser { background: var(--ef-blue); }
+:root body .jp-Notebook.jp-mod-editMode .jp-Cell.jp-mod-active .jp-Collapser { background: var(--ef-green); }
+:root body .jp-Notebook .jp-Cell .jp-Collapser:hover { background: var(--ef-aqua); }
+:root body .jp-Notebook .jp-Cell:not(.jp-mod-active) .jp-Collapser:hover { background: var(--ef-bg5); opacity: 1; }
+
+/* prompts */
+:root body .jp-InputPrompt, :root body .jp-OutputPrompt { font-family: var(--jp-cell-prompt-font-family); font-size: 12px; letter-spacing: 0; opacity: 1; padding-right: 6px; }
+:root body .jp-InputPrompt { color: var(--jp-cell-prompt-not-active-font-color); }
+:root body .jp-OutputPrompt { color: var(--jp-cell-prompt-not-active-font-color); }
+:root body .jp-Notebook .jp-Cell.jp-mod-active .jp-InputPrompt, :root body .jp-Notebook .jp-Cell.jp-mod-selected .jp-InputPrompt { color: var(--jp-cell-inprompt-font-color); }
+:root body .jp-Notebook .jp-Cell.jp-mod-active .jp-OutputPrompt, :root body .jp-Notebook .jp-Cell.jp-mod-selected .jp-OutputPrompt { color: var(--jp-cell-outprompt-font-color); }
+:root body .jp-OutputArea-promptOverlay:hover { background: var(--ef-hover-strong); }
+:root body .jp-OutputArea-promptOverlay { border-radius: 6px; }
+
+/* code input surface */
+:root body .jp-InputArea-editor {
+  background: var(--jp-cell-editor-background); border: 1px solid var(--jp-cell-editor-border-color); border-radius: 7px;
+  box-shadow: none; overflow: hidden;
+}
+:root body .jp-Notebook .jp-Cell.jp-mod-active .jp-InputArea-editor { border-color: rgba(127, 187, 179, 0.38); }
+:root body .jp-Notebook.jp-mod-editMode .jp-Cell.jp-mod-active .jp-InputArea-editor,
+:root body .jp-InputArea-editor:focus-within { background: var(--jp-cell-editor-active-background); border-color: var(--ef-blue); box-shadow: 0 0 0 1px rgba(127, 187, 179, .22); }
+:root body .jp-Notebook .jp-MarkdownCell .jp-InputArea-editor, :root body .jp-Notebook .jp-RawCell .jp-InputArea-editor { background: var(--ef-bg-dim); }
+:root body .jp-RawCell .jp-InputArea-editor { border-style: dashed; }
+:root body .jp-Notebook .jp-InputArea-editor .cm-editor { background: transparent; }
+/* rendered markdown cells have no frame; a faint wash on hover shows they are clickable */
+:root body .jp-MarkdownCell .jp-RenderedMarkdown { border-radius: 7px; padding: 2px 8px; }
+:root body .jp-Notebook .jp-MarkdownCell:not(.jp-mod-active):hover > .jp-Cell-inputWrapper .jp-RenderedMarkdown { background: rgba(211, 198, 170, 0.025); }
+
+/* floating cell toolbar */
+:root body .jp-cell-toolbar { background: var(--ef-glass); border: 1px solid var(--ef-glass-border); border-radius: 8px; box-shadow: var(--ef-shadow-soft); padding: 1px 3px; }
+:root body .jp-cell-toolbar .jp-ToolbarButtonComponent { margin: 1px; }
+:root body .jp-cell-menu { background: transparent; }
+
+/* hidden-cells / trimmed outputs / show more buttons */
+:root body .jp-showHiddenCellsButton, :root body .jp-TrimmedOutputs-button, :root body .jp-TrimmedOutputs {
+  background: var(--ef-bg1); color: var(--ef-fg-mid); border: 1px solid var(--ef-bg3); border-radius: 6px;
+}
+:root body .jp-showHiddenCellsButton:hover, :root body .jp-TrimmedOutputs-button:hover { background: var(--ef-bg2); color: var(--ef-fg-hi); }
+:root body .jp-Placeholder-content { background: transparent; border-radius: 7px; }
+:root body .jp-Placeholder-content:hover { background: var(--ef-hover); }
+:root body .jp-Placeholder-content .jp-MoreHorizIcon:hover { background: var(--ef-bg2); }
+
+/* drag image + windowing scrollbar overview */
+:root body .jp-dragImage { background: var(--ef-glass); border: 1px solid var(--ef-glass-border); border-radius: 8px; box-shadow: var(--ef-shadow-raised); }
+:root body .jp-dragImage-singlePrompt, :root body .jp-dragImage-multipleBack { background: var(--ef-bg2); }
+:root body .jp-WindowedPanel-scrollbar { background: var(--ef-bg); border-left: 1px solid var(--ef-bg1); }
+:root body .jp-WindowedPanel-scrollbar-content > .jp-WindowedPanel-scrollbar-item { background: var(--ef-bg1); border-radius: 3px; }
+:root body .jp-WindowedPanel-scrollbar-content > .jp-mod-selected { background: var(--ef-bg4); }
+:root body .jp-WindowedPanel-scrollbar-content > .jp-mod-active, :root body .jp-Notebook .jp-WindowedPanel-scrollbar-content > .jp-mod-active { background: var(--ef-blue); }
+:root body .jp-WindowedPanel-scrollbar-viewportIndicator { background: rgba(211,198,170,.10); border-radius: 3px; }
+
+/* minimap + notebook-tools + cell tags */
+:root body .jp-NotebookTools { background: var(--ef-bg1); }
+:root body .jp-CellTags-Applied { background: rgba(127,187,179,.16); color: var(--ef-blue); border-radius: 99px; }
+:root body .jp-CellTags-Unapplied, :root body .jp-CellTags-Add { background: var(--ef-bg2); color: var(--ef-fg-mid); border-radius: 99px; }

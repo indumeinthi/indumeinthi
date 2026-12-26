@@ -1,0 +1,54 @@
+/*
+ * Fonts
+ * -----
+ * "Nthx Mono"      = IosevkaTerm Nerd Font   (primary code font)
+ * "Nthx Mono Alt"  = JetBrainsMono Nerd Font (fallback / alternative)
+ *
+ * Resolution order per face:  local() -> web-font served from /custom/fonts/.
+ * If the font is installed on the OS that runs the *browser* (your Windows install),
+ * nothing is downloaded. Otherwise the woff2 built by `nthx.py fonts` is used.
+ * The local() names are the ones inside the Nerd Fonts v3 files
+ * (family "IosevkaTerm NF", full names "IosevkaTerm NF Bold", postscript "IosevkaTermNF-Bold", ...).
+ */
+@font-face {
+  font-family: "Nthx Mono"; font-style: normal; font-weight: 400; font-display: swap;
+  src: local("IosevkaTerm NF"), local("IosevkaTermNF"), local("IosevkaTerm Nerd Font"),
+       local("IosevkaTerm Nerd Font Regular"), local("IosevkaTermNerdFont-Regular"),
+       url("fonts/IosevkaTermNF-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nthx Mono"; font-style: italic; font-weight: 400; font-display: swap;
+  src: local("IosevkaTerm NF Italic"), local("IosevkaTermNF-Italic"), local("IosevkaTerm Nerd Font Italic"),
+       local("IosevkaTermNerdFont-Italic"), url("fonts/IosevkaTermNF-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nthx Mono"; font-style: normal; font-weight: 700; font-display: swap;
+  src: local("IosevkaTerm NF Bold"), local("IosevkaTermNF-Bold"), local("IosevkaTerm Nerd Font Bold"),
+       local("IosevkaTermNerdFont-Bold"), url("fonts/IosevkaTermNF-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nthx Mono"; font-style: italic; font-weight: 700; font-display: swap;
+  src: local("IosevkaTerm NF Bold Italic"), local("IosevkaTermNF-BoldItalic"), local("IosevkaTerm Nerd Font Bold Italic"),
+       local("IosevkaTermNerdFont-BoldItalic"), url("fonts/IosevkaTermNF-BoldItalic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Nthx Mono Alt"; font-style: normal; font-weight: 400; font-display: swap;
+  src: local("JetBrainsMono NF Regular"), local("JetBrainsMonoNF-Regular"), local("JetBrainsMono Nerd Font"),
+       local("JetBrainsMonoNerdFont-Regular"), url("fonts/JetBrainsMonoNF-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nthx Mono Alt"; font-style: italic; font-weight: 400; font-display: swap;
+  src: local("JetBrainsMono NF Italic"), local("JetBrainsMonoNF-Italic"), local("JetBrainsMonoNerdFont-Italic"),
+       url("fonts/JetBrainsMonoNF-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nthx Mono Alt"; font-style: normal; font-weight: 700; font-display: swap;
+  src: local("JetBrainsMono NF Bold"), local("JetBrainsMonoNF-Bold"), local("JetBrainsMonoNerdFont-Bold"),
+       url("fonts/JetBrainsMonoNF-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nthx Mono Alt"; font-style: italic; font-weight: 700; font-display: swap;
+  src: local("JetBrainsMono NF Bold Italic"), local("JetBrainsMonoNF-BoldItalic"), local("JetBrainsMonoNerdFont-BoldItalic"),
+       url("fonts/JetBrainsMonoNF-BoldItalic.woff2") format("woff2");
+}
