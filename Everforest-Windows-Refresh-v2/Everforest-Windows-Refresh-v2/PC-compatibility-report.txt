@@ -1,0 +1,117 @@
+﻿EVERFOREST WINDOWS â€” LOCAL COMPATIBILITY REPORT
+Generated: 2026-12-05 17:51:34
+
+[Windows]
+Edition: Microsoft Windows 11 Home Single Language
+Version: 10.0.26300
+Build: 26300
+Architecture: 64-bit
+
+[Hardware]
+CPU: AMD Ryzen 5 5600H with Radeon Graphics         
+Installed RAM: 15.3 GB
+GPU: AMD Radeon(TM) Graphics | Driver: 31.0.21914.8004 | Reported mode: 1920x1080
+GPU: NVIDIA GeForce RTX 3050 Laptop GPU | Driver: 32.0.16.2124 | Reported mode: x
+
+[Displays]
+Display: 1920x1080 | Primary: True
+Windows display scaling value not available from this registry location.
+
+[Fonts]
+IosevkaTerm NF
+IosevkaTerm NF ExtraBold
+IosevkaTerm NF ExtraBold Obl
+IosevkaTerm NF ExtraLight
+IosevkaTerm NF ExtraLight Obl
+IosevkaTerm NF Heavy
+IosevkaTerm NF Heavy Obl
+IosevkaTerm NF Light
+IosevkaTerm NF Light Obl
+IosevkaTerm NF Medium
+IosevkaTerm NF Medium Obl
+IosevkaTerm NF Obl
+IosevkaTerm NF SemiBold
+IosevkaTerm NF SemiBold Obl
+IosevkaTerm NF Thin
+IosevkaTerm NF Thin Obl
+IosevkaTerm NFM
+IosevkaTerm NFM ExtraBold
+IosevkaTerm NFM ExtraBold Obl
+IosevkaTerm NFM ExtraLight
+IosevkaTerm NFM ExtraLight Obl
+IosevkaTerm NFM Heavy
+IosevkaTerm NFM Heavy Obl
+IosevkaTerm NFM Light
+IosevkaTerm NFM Light Obl
+IosevkaTerm NFM Medium
+IosevkaTerm NFM Medium Obl
+IosevkaTerm NFM Obl
+IosevkaTerm NFM SemiBold
+IosevkaTerm NFM SemiBold Obl
+IosevkaTerm NFM Thin
+IosevkaTerm NFM Thin Obl
+IosevkaTerm NFP
+IosevkaTerm NFP ExtraBold
+IosevkaTerm NFP ExtraBold Obl
+IosevkaTerm NFP ExtraLight
+IosevkaTerm NFP ExtraLight Obl
+IosevkaTerm NFP Heavy
+IosevkaTerm NFP Heavy Obl
+IosevkaTerm NFP Light
+IosevkaTerm NFP Light Obl
+IosevkaTerm NFP Medium
+IosevkaTerm NFP Medium Obl
+IosevkaTerm NFP Obl
+IosevkaTerm NFP SemiBold
+IosevkaTerm NFP SemiBold Obl
+IosevkaTerm NFP Thin
+IosevkaTerm NFP Thin Obl
+JetBrainsMono NF
+JetBrainsMono NF ExtraBold
+JetBrainsMono NF ExtraLight
+JetBrainsMono NF Light
+JetBrainsMono NF Medium
+JetBrainsMono NF SemiBold
+JetBrainsMono NF Thin
+JetBrainsMono NFM
+JetBrainsMono NFM ExtraBold
+JetBrainsMono NFM ExtraLight
+JetBrainsMono NFM Light
+JetBrainsMono NFM Medium
+JetBrainsMono NFM SemiBold
+JetBrainsMono NFM Thin
+JetBrainsMono NFP
+JetBrainsMono NFP ExtraBold
+JetBrainsMono NFP ExtraLight
+JetBrainsMono NFP Light
+JetBrainsMono NFP Medium
+JetBrainsMono NFP SemiBold
+JetBrainsMono NFP Thin
+JetBrainsMonoNL NF
+JetBrainsMonoNL NF ExtraBold
+JetBrainsMonoNL NF ExtraLight
+JetBrainsMonoNL NF Light
+JetBrainsMonoNL NF Medium
+JetBrainsMonoNL NF SemiBold
+JetBrainsMonoNL NF Thin
+JetBrainsMonoNL NFM
+JetBrainsMonoNL NFM ExtraBold
+JetBrainsMonoNL NFM ExtraLight
+JetBrainsMonoNL NFM Light
+JetBrainsMonoNL NFM Medium
+JetBrainsMonoNL NFM SemiBold
+JetBrainsMonoNL NFM Thin
+JetBrainsMonoNL NFP
+JetBrainsMonoNL NFP ExtraBold
+JetBrainsMonoNL NFP ExtraLight
+JetBrainsMonoNL NFP Light
+JetBrainsMonoNL NFP Medium
+JetBrainsMonoNL NFP SemiBold
+JetBrainsMonoNL NFP Thin
+
+[Running customization apps]
+Running: Rainmeter
+Running: windhawk
+
+[Notes]
+This report is local and read-only. Review it before sharing; remove any details you do not want to share.

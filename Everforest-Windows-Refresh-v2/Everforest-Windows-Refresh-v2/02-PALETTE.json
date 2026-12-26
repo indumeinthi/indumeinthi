@@ -1,0 +1,108 @@
+{
+  "name": "Everforest Desk on the Hill",
+  "version": "2.0.0",
+  "sourceNotes": {
+    "everforest": "Dark Medium palette values carried over from the supplied configuration pack.",
+    "shellFrame": "#181825 and #11111B are the existing Catppuccin-inspired frame colours, not Everforest palette colours.",
+    "wallpaper": "Wallpaper tones are carried over from the supplied notes; they are visual sampling estimates, not a guarantee that every frame has the same average.",
+    "pinterest": "Pinterest values are estimates from the existing design notes. The original pin collage was not available for fresh verification in this conversation."
+  },
+  "surface": {
+    "void": "#232A2E",
+    "base": "#2D353B",
+    "raised": "#343F44",
+    "hover": "#3D484D",
+    "line": "#475258",
+    "frame": "#181825",
+    "frameDeep": "#11111B"
+  },
+  "text": {
+    "fg": "#D3C6AA",
+    "muted": "#9DA9A0",
+    "faint": "#859289"
+  },
+  "accent": {
+    "leaf": "#A7C080",
+    "aqua": "#83C092",
+    "sky": "#7FBBB3",
+    "lamp": "#DBBC7F",
+    "sunset": "#E69875",
+    "blossom": "#D699B6",
+    "berry": "#E67E80"
+  },
+  "wallpaper": {
+    "dusk": "#3A4E64",
+    "storm": "#3C4956",
+    "valley": "#43515C",
+    "grassShade": "#1F2820",
+    "meadowMid": "#3E492E",
+    "meadowLit": "#5F6A55",
+    "cloudLit": "#DACCB6",
+    "horizonWarm": "#D0AE90"
+  },
+  "pinterestEstimate": {
+    "sage": "#789F8B",
+    "olive": "#7C7057",
+    "nearBlackGreen": "#191F1A",
+    "mossDeep": "#2F4A3A"
+  },
+  "material": {
+    "taskbar": {
+      "tint": "#CC181825",
+      "blur": 26,
+      "noiseOpacity": 0.02,
+      "fallback": "#E6181825"
+    },
+    "startMenu": {
+      "tint": "#E6232A2E",
+      "blur": 26,
+      "noiseOpacity": 0.02,
+      "fallback": "#F2232A2E"
+    },
+    "contextMenu": {
+      "fill": "#D1181825",
+      "border": "#29D3C6AA"
+    },
+    "tooltip": {
+      "fill": "#F2232A2E",
+      "border": "#475258"
+    },
+    "widget": {
+      "backing": "#B0181825",
+      "idleOpacity": 200,
+      "hoverOpacity": 255,
+      "fadeMs": 400
+    }
+  },
+  "geometry": {
+    "radiiPx": {
+      "xs": 4,
+      "small": 6,
+      "button": 10,
+      "menu": 12,
+      "flyout": 14,
+      "start": 16,
+      "widget": 20
+    },
+    "taskbar": {
+      "heightPxInitial": 56,
+      "iconPxInitial": 32,
+      "hoverScaleInitial": 1.15,
+      "hoverScaleMaximumRecommended": 1.3,
+      "position": "bottom",
+      "alignment": "center"
+    }
+  },
+  "font": {
+    "ui": "Segoe UI Variable Text",
+    "mono": "IosevkaTerm Nerd Font",
+    "monoAlternative": "JetBrains Mono"
+  },
+  "motion": {
+    "widgetFadeMs": 400,
+    "taskbarHoverScale": 1.15,
+    "taskbarBounce": false,
+    "wallpaperFrameRate": 30,
+    "wallpaper": "calm loop, no artificial speed-up"
+  }
+}

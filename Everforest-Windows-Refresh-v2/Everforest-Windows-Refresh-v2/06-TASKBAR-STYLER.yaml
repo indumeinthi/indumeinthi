@@ -1,0 +1,131 @@
+# Windows 11 Taskbar Styler — choose the built-in DockLike theme first.
+# Then paste these restrained Everforest overrides in Textual mode.
+# XAML colour format: #AARRGGBB.
+theme: ''
+controlStyles:
+  # Dark frame tint. The DockLike theme supplies the dock geometry.
+  - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
+    styles:
+      - Fill:=<WindhawkBlur BlurAmount="26" TintColor="#CC181825" NoiseOpacity="0.02" FallbackColor="#E6181825" />
+
+  # Quiet upper hairline.
+  - target: Rectangle#BackgroundStroke
+    styles:
+      - Fill=#1FD3C6AA
+
+  # Application buttons: neutral hover, leaf-tinted focused item.
+  - target: Grid#IconPanel@CommonStates > Border#BackgroundElement, Taskbar.TaskListLabeledButtonPanel@CommonStates > Border#BackgroundElement
+    styles:
+      - CornerRadius=10
+      - Background@InactivePointerOver=#26D3C6AA
+      - Background@InactivePressed=#33D3C6AA
+      - Background@ActiveNormal=#2EA7C080
+      - Background@ActivePointerOver=#3DA7C080
+      - Background@ActivePressed=#33A7C080
+
+  # Start/task view/other taskbar buttons.
+  - target: Taskbar.TaskListButtonPanel@CommonStates > Grid > Border#BackgroundElement, Taskbar.TaskListButtonPanel@CommonStates > Border#BackgroundElement
+    styles:
+      - CornerRadius=10
+      - Background@InactivePointerOver=#26D3C6AA
+      - Background@InactivePressed=#33D3C6AA
+      - Background@ActiveNormal=#2EA7C080
+      - Background@ActivePointerOver=#3DA7C080
+
+  # Active app = warm lamp; inactive app = muted grey-green.
+  - target: Grid#IconPanel@RunningIndicatorStates > Rectangle#RunningIndicator, Taskbar.TaskListLabeledButtonPanel@RunningIndicatorStates > Rectangle#RunningIndicator
+    styles:
+      - Height=3
+      - Width=12
+      - RadiusX=1.5
+      - RadiusY=1.5
+      - Fill@InactiveRunningIndicator=#859289
+      - Fill@ActiveRunningIndicator=#DBBC7F
+      - Width@ActiveRunningIndicator=20
+      - Fill@RequestingAttentionRunningIndicator=#E69875
+
+  # Progress bars.
+  - target: Rectangle#DeterminateProgressBarIndicator
+    styles:
+      - Fill=#A7C080
+  - target: Rectangle#ProgressBarTrack
+    styles:
+      - Fill=#3D484D
+
+  # Hover preview surfaces.
+  - target: Taskbar.TaskbarBackground#HoverFlyoutBackgroundControl > Grid > Rectangle#BackgroundFill
+    styles:
+      - Fill=Transparent
+  - target: Border#HoverFlyoutBackground
+    styles:
+      - Background=#E6232A2E
+      - BorderBrush=#33D3C6AA
+      - BorderThickness=1
+      - CornerRadius=12
+
+  # System tray hover/pressed states.
+  - target: SystemTray.OmniButton > Grid@CommonStates > Border#BackgroundBorder
+    styles:
+      - Background@PointerOver=#26D3C6AA
+      - Background@Pressed=#33D3C6AA
+      - CornerRadius=8
+  - target: SystemTray.NotifyIconView > Grid#ContainerGrid@ > Border#BackgroundBorder, SystemTray.IconView > Grid#ContainerGrid@ > Border#BackgroundBorder, SystemTray.ChevronIconView > Grid#ContainerGrid@ > Border#BackgroundBorder
+    styles:
+      - Background@PointerOver=#26D3C6AA
+      - Background@Pressed=#33D3C6AA
+      - CornerRadius=8
+  - target: Border#OverflowFlyoutBackgroundBorder
+    styles:
+      - Background=#EB232A2E
+      - BorderBrush=#33D3C6AA
+      - BorderThickness=1
+      - CornerRadius=12
+
+  # Clock typography. If this target is not matched on your build, use Taskbar Clock Customization.
+  - target: TextBlock#TimeInnerTextBlock
+    styles:
+      - Foreground=#D3C6AA
+      - FontFamily=IosevkaTerm Nerd Font
+  - target: TextBlock#DateInnerTextBlock
+    styles:
+      - Foreground=#9DA9A0
+      - FontFamily=IosevkaTerm Nerd Font
+
+  # Context menus and tooltips.
+  - target: MenuFlyoutPresenter
+    styles:
+      - CornerRadius=10
+  - target: MenuFlyoutPresenter > Border
+    styles:
+      - Background=#D1181825
+      - BorderBrush=#29D3C6AA
+      - BorderThickness=1
+      - CornerRadius=10
+  - target: ToolTip > ContentPresenter#LayoutRoot
+    styles:
+      - Background=#F2232A2E
+      - BorderBrush=#475258
+      - BorderThickness=1
+      - CornerRadius=6
+
+  # Alt+Tab: retain the transparent outer layer so the switcher remains interactive.
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.AltTab > Grid#ModalRootGrid > Border#BackgroundElement
+    styles:
+      - Background=Transparent
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.AltTab > Grid#ModalRootGrid > Border#BackgroundElement > WindowsInternal.ComposableShell.Experiences.Switcher.SwitchItemList
+    styles:
+      - Background=#E6232A2E
+
+  # Volume/brightness and snap flyouts.
+  - target: Grid#ConfirmatorMainGrid
+    styles:
+      - Background=#EB232A2E
+      - BorderBrush=#33D3C6AA
+      - BorderThickness=1
+      - CornerRadius=14
+  - target: Border#SnapPickerBorder, Border#SnapBarBorder
+    styles:
+      - Background=#EB232A2E
+      - BorderBrush=#33D3C6AA
+      - BorderThickness=1
+      - CornerRadius=12

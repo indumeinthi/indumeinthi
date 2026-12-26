@@ -1,0 +1,32 @@
+# Windows 11 Start Menu Styler.
+# In the Theme dropdown select TranslucentStartMenu first.
+# These are intentionally small overrides: Start menu internals vary by Windows build.
+theme: ''
+disableNewStartMenuLayout: forceNewLayout
+controlStyles:
+  - target: Border#AcrylicBorder
+    styles:
+      - Background:=<WindhawkBlur BlurAmount="26" TintColor="#E6232A2E" NoiseOpacity="0.02" FallbackColor="#F2232A2E" />
+      - BorderBrush=#33D3C6AA
+      - BorderThickness=1
+      - CornerRadius=16
+
+  - target: Border#AppBorder
+    styles:
+      - Background:=<WindhawkBlur BlurAmount="26" TintColor="#E6232A2E" NoiseOpacity="0.02" FallbackColor="#F2232A2E" />
+      - BorderBrush=#33D3C6AA
+      - BorderThickness=1
+      - CornerRadius=16
+
+  - target: Border#AccentAppBorder
+    styles:
+      - Background:=<WindhawkBlur BlurAmount="22" TintColor="#E6232A2E" NoiseOpacity="0.02" FallbackColor="#F2232A2E" />
+      - BorderBrush=#33D3C6AA
+      - BorderThickness=1
+      - CornerRadius=16
+
+  - target: Border#ContentBorder@CommonStates > Grid > Border#BackgroundBorder
+    styles:
+      - CornerRadius=12
+      - Background@PointerOver=#263D484D
+      - Background@Pressed=#333D484D

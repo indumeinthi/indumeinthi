@@ -1,0 +1,167 @@
+# Windows 11 Taskbar Styler  ->  Settings tab  ->  Textual mode  ->  paste everything below  ->  Save settings
+# Theme dropdown: leave empty / none. These control styles are applied on top.
+# Colour format is XAML #AARRGGBB. Palette: see 02-palette.json
+# If Textual mode rejects the comment lines, delete them.
+controlStyles:
+
+  # ---- Taskbar bar: frame colour #181825 at 80% with blur. FallbackColor is used when transparency is off / battery saver.
+  - target: Taskbar.TaskbarFrame > Grid#RootGrid > Taskbar.TaskbarBackground > Grid > Rectangle#BackgroundFill
+    styles:
+      - Fill:=<WindhawkBlur BlurAmount="30" TintColor="#CC181825" NoiseOpacity="0.03" FallbackColor="#E6181825" />
+
+  # ---- Hairline top border, 12% of fg
+  - target: Rectangle#BackgroundStroke
+    styles:
+      - Fill=#1FD3C6AA
+
+  # ---- Running apps: rounded buttons, warm-neutral hover, leaf-green tint when the window is active
+  - target: Grid#IconPanel@CommonStates > Border#BackgroundElement, Taskbar.TaskListLabeledButtonPanel@CommonStates > Border#BackgroundElement
+    styles:
+      - CornerRadius=9
+      - Background@InactivePointerOver=#26D3C6AA
+      - Background@InactivePressed=#33D3C6AA
+      - Background@ActiveNormal=#2EA7C080
+      - Background@ActivePointerOver=#3DA7C080
+      - Background@ActivePressed=#33A7C080
+
+  # ---- Start, Task view, Widgets and similar buttons
+  - target: Taskbar.TaskListButtonPanel@CommonStates > Grid > Border#BackgroundElement, Taskbar.TaskListButtonPanel@CommonStates > Border#BackgroundElement
+    styles:
+      - CornerRadius=9
+      - Background@InactivePointerOver=#26D3C6AA
+      - Background@InactivePressed=#33D3C6AA
+      - Background@ActiveNormal=#2EA7C080
+      - Background@ActivePointerOver=#3DA7C080
+
+  - target: Taskbar.ExperienceToggleButton
+    styles:
+      - CornerRadius=9
+
+  - target: Taskbar.TaskListButton
+    styles:
+      - CornerRadius=9
+
+  # ---- Lamp rule: a running app is a small grey bar, the focused app's bar is lit amber and stretches
+  - target: Grid#IconPanel@RunningIndicatorStates > Rectangle#RunningIndicator, Taskbar.TaskListLabeledButtonPanel@RunningIndicatorStates > Rectangle#RunningIndicator
+    styles:
+      - Height=3
+      - Width=12
+      - RadiusX=1.5
+      - RadiusY=1.5
+      - Fill@InactiveRunningIndicator=#859289
+      - Fill@ActiveRunningIndicator=#DBBC7F
+      - Width@ActiveRunningIndicator=20
+      - Fill@RequestingAttentionRunningIndicator=#E69875
+
+  # ---- Task progress bars (file copy etc). Solid fills only; do not use acrylic here.
+  - target: Rectangle#DeterminateProgressBarIndicator
+    styles:
+      - Fill=#A7C080
+  - target: Rectangle#ProgressBarTrack
+    styles:
+      - Fill=#3D484D
+
+  # ---- Thumbnail previews on hover
+  - target: Taskbar.TaskbarBackground#HoverFlyoutBackgroundControl > Grid > Rectangle#BackgroundFill
+    styles:
+      - Fill=Transparent
+  - target: Border#HoverFlyoutBackground
+    styles:
+      - Background=#E6232A2E
+      - BorderBrush=#33D3C6AA
+      - BorderThickness=1
+      - CornerRadius=12
+  - target: Taskbar.TaskItemThumbnailView > Grid@CommonStates > Border#BackgroundBorder
+    styles:
+      - Background@PointerOver=#26D3C6AA
+      - CornerRadius=8
+
+  # ---- System tray hover states
+  - target: SystemTray.OmniButton > Grid@CommonStates > Border#BackgroundBorder
+    styles:
+      - Background@PointerOver=#26D3C6AA
+      - Background@Pressed=#33D3C6AA
+      - CornerRadius=8
+  - target: SystemTray.NotifyIconView > Grid#ContainerGrid@ > Border#BackgroundBorder, SystemTray.IconView > Grid#ContainerGrid@ > Border#BackgroundBorder, SystemTray.ChevronIconView > Grid#ContainerGrid@ > Border#BackgroundBorder
+    styles:
+      - Background@PointerOver=#26D3C6AA
+      - Background@Pressed=#33D3C6AA
+      - CornerRadius=8
+  - target: Border#OverflowFlyoutBackgroundBorder
+    styles:
+      - Background=#EB232A2E
+      - BorderBrush=#33D3C6AA
+      - BorderThickness=1
+      - CornerRadius=12
+
+  # ---- Show-desktop line lights up leaf green on hover
+  - target: Grid#ContainerGrid@ > Rectangle#ShowDesktopPipe
+    styles:
+      - Fill@PointerOver=#A7C080
+
+  # ---- Clock: mono font, fg for time, muted for date
+  - target: TextBlock#TimeInnerTextBlock
+    styles:
+      - Foreground=#D3C6AA
+      - FontFamily=IosevkaTerm Nerd Font
+  - target: TextBlock#DateInnerTextBlock
+    styles:
+      - Foreground=#9DA9A0
+      - FontFamily=IosevkaTerm Nerd Font
+  - target: SystemTray.AdaptiveTextBlock#Base > TextBlock#InnerTextBlock
+    styles:
+      - Foreground=#D3C6AA
+
+  # ---- Right-click menus: same recipe as your Obsidian .menu (#181825 at 82%)
+  - target: MenuFlyoutPresenter
+    styles:
+      - CornerRadius=10
+  - target: MenuFlyoutPresenter > Border
+    styles:
+      - Background=#D1181825
+      - BorderBrush=#29D3C6AA
+      - BorderThickness=1
+      - CornerRadius=10
+
+  # ---- Tooltips: same as your Obsidian .tooltip
+  - target: ToolTip > ContentPresenter#LayoutRoot
+    styles:
+      - Background=#F2232A2E
+      - BorderBrush=#475258
+      - BorderThickness=1
+      - CornerRadius=6
+
+  # ---- Alt+Tab: outer layer must stay transparent or the switcher stops accepting clicks
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.AltTab > Grid#ModalRootGrid > Border#BackgroundElement
+    styles:
+      - Background=Transparent
+  - target: WindowsInternal.ComposableShell.Experiences.Switcher.AltTab > Grid#ModalRootGrid > Border#BackgroundElement > WindowsInternal.ComposableShell.Experiences.Switcher.SwitchItemList
+    styles:
+      - Background=#E6232A2E
+
+  # ---- Task view dimming
+  - target: Windows.UI.Xaml.Controls.Border#BackgroundDimmingLayer
+    styles:
+      - Background=#8011111B
+
+  # ---- Volume / brightness popup
+  - target: Grid#ConfirmatorMainGrid
+    styles:
+      - Background=#EB232A2E
+      - BorderBrush=#33D3C6AA
+      - BorderThickness=1
+      - CornerRadius=14
+
+  # ---- Snap layout popups
+  - target: Border#SnapPickerBorder
+    styles:
+      - Background=#EB232A2E
+      - BorderBrush=#33D3C6AA
+      - BorderThickness=1
+      - CornerRadius=12
+  - target: Border#SnapBarBorder
+    styles:
+      - Background=#EB232A2E
+      - BorderBrush=#33D3C6AA
+      - BorderThickness=1
+      - CornerRadius=12
