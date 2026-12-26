@@ -1,0 +1,133 @@
+{
+  "$help": "https://aka.ms/terminal-documentation",
+  "$schema": "https://aka.ms/terminal-profiles-schema",
+  "actions": [],
+  "copyFormatting": "none",
+  "copyOnSelect": false,
+  "defaultProfile": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+  "theme": "Everforest Dark Medium",
+  "centerOnLaunch": true,
+  "initialCols": 120,
+  "initialRows": 32,
+  "confirmCloseAllTabs": false,
+  "newTabPosition": "afterCurrentTab",
+  "tabWidthMode": "titleLength",
+  "keybindings": [
+    {
+      "id": "Terminal.CopyToClipboard",
+      "keys": "ctrl+c"
+    },
+    {
+      "id": "Terminal.PasteFromClipboard",
+      "keys": "ctrl+v"
+    },
+    {
+      "id": "Terminal.DuplicatePaneAuto",
+      "keys": "alt+shift+d"
+    }
+  ],
+  "newTabMenu": [
+    {
+      "type": "remainingProfiles"
+    }
+  ],
+  "profiles": {
+    "defaults": {
+      "colorScheme": "Everforest Dark Medium",
+      "font": {
+        "face": "IosevkaTerm Nerd Font",
+        "size": 12
+      },
+      "useAcrylic": true,
+      "opacity": 85,
+      "unfocusedAppearance": {
+        "opacity": 80
+      },
+      "padding": "14, 10, 14, 10",
+      "cursorShape": "bar",
+      "scrollbarState": "hidden",
+      "adjustIndistinguishableColors": "indexed",
+      "bellStyle": "none",
+      "historySize": 20000
+    },
+    "list": [
+      {
+        "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+        "hidden": false,
+        "name": "Windows PowerShell"
+      },
+      {
+        "commandline": "%SystemRoot%\\System32\\cmd.exe",
+        "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+        "hidden": false,
+        "name": "Command Prompt"
+      },
+      {
+        "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
+        "hidden": false,
+        "name": "Azure Cloud Shell",
+        "source": "Windows.Terminal.Azure"
+      },
+      {
+        "guid": "{73fcde12-822c-5449-8f0b-fe3b0d884330}",
+        "hidden": false,
+        "name": "NixOS",
+        "source": "Microsoft.WSL"
+      },
+      {
+        "guid": "{bd94bf5f-7c38-573d-ae1c-648cef15c75a}",
+        "hidden": false,
+        "name": "Ubuntu",
+        "source": "Microsoft.WSL"
+      }
+    ]
+  },
+  "schemes": [
+    {
+      "name": "Everforest Dark Medium",
+      "background": "#2D353B",
+      "foreground": "#D3C6AA",
+      "cursorColor": "#D3C6AA",
+      "selectionBackground": "#543A48",
+      "black": "#475258",
+      "red": "#E67E80",
+      "green": "#A7C080",
+      "yellow": "#DBBC7F",
+      "blue": "#7FBBB3",
+      "purple": "#D699B6",
+      "cyan": "#83C092",
+      "white": "#D3C6AA",
+      "brightBlack": "#475258",
+      "brightRed": "#E67E80",
+      "brightGreen": "#A7C080",
+      "brightYellow": "#DBBC7F",
+      "brightBlue": "#7FBBB3",
+      "brightPurple": "#D699B6",
+      "brightCyan": "#83C092",
+      "brightWhite": "#D3C6AA"
+    }
+  ],
+  "themes": [
+    {
+      "name": "Everforest Dark Medium",
+      "tab": {
+        "background": "#2D353BFF",
+        "iconStyle": "default",
+        "showCloseButton": "hover",
+        "unfocusedBackground": "#343F44FF"
+      },
+      "tabRow": {
+        "background": "#232A2EFF",
+        "unfocusedBackground": "#232A2EFF"
+      },
+      "window": {
+        "applicationTheme": "dark",
+        "experimental.rainbowFrame": false,
+        "frame": "#11111BFF",
+        "unfocusedFrame": "#181825FF",
+        "useMica": false
+      }
+    }
+  ]
+}
