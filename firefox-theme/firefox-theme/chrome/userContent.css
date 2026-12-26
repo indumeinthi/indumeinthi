@@ -1,0 +1,84 @@
+/*
+ * Everforest Dark Medium (Nthx) — pages Firefox draws itself (userContent.css)
+ * about:newtab / about:home / about:blank / about:preferences / about:addons / about:config ...
+ * plus a few harmless tweaks for every website (selection colour, thin scrollbars).
+ * It does NOT recolour third-party sites: use the Stylus extension for that.
+ */
+@import url("nthx-palette.css");
+
+/* ── Websites: only selection + scrollbars ───────────────────────────── */
+@-moz-document url-prefix(http), url-prefix(https), url-prefix(file) {
+  ::selection { background: var(--ef-selection) !important; color: inherit !important; }
+  :root { scrollbar-width: thin; scrollbar-color: rgba(133, 146, 137, .45) transparent; }
+}
+
+/* ── Firefox's own pages ─────────────────────────────────────────────── */
+@-moz-document url-prefix(about:), url("about:blank") {
+  :root {
+    color-scheme: dark !important;
+    --in-content-page-background: var(--ef-bg) !important;
+    --in-content-page-color: var(--ef-fg) !important;
+    --in-content-text-color: var(--ef-fg) !important;
+    --in-content-deemphasized-text: var(--ef-muted) !important;
+    --in-content-box-background: var(--ef-bg1) !important;
+    --in-content-box-background-hover: var(--ef-bg2) !important;
+    --in-content-box-background-active: var(--ef-bg3) !important;
+    --in-content-box-border-color: var(--ef-bg3) !important;
+    --in-content-border-color: var(--ef-bg3) !important;
+    --in-content-border-hover: var(--ef-bg5) !important;
+    --in-content-border-focus: var(--ef-blue) !important;
+    --in-content-focus-outline-color: var(--ef-blue) !important;
+    --in-content-accent-color: var(--ef-blue) !important;
+    --in-content-link-color: var(--ef-blue) !important;
+    --in-content-link-color-hover: var(--ef-aqua) !important;
+    --in-content-link-color-active: var(--ef-aqua) !important;
+    --in-content-primary-button-background: var(--ef-fg) !important;
+    --in-content-primary-button-background-hover: var(--ef-fg-hi) !important;
+    --in-content-primary-button-background-active: #C2B593 !important;
+    --in-content-primary-button-text-color: var(--ef-bg-dim) !important;
+    --in-content-button-background: var(--ef-bg2) !important;
+    --in-content-button-background-hover: var(--ef-bg3) !important;
+    --in-content-button-text-color: var(--ef-fg) !important;
+    --in-content-table-background: var(--ef-bg1) !important;
+    --in-content-selected-item: var(--ef-selected) !important;
+    --in-content-item-selected: var(--ef-selected) !important;
+    --in-content-item-selected-text: var(--ef-fg-hi) !important;
+    --in-content-item-hover: var(--ef-hover-strong) !important;
+    --in-content-sidebar-background: var(--ef-frame) !important;
+
+    /* shared design-system tokens (moz-button, moz-card, toggles, ...) */
+    --color-accent-primary: var(--ef-blue) !important;
+    --color-accent-primary-hover: var(--ef-aqua) !important;
+    --focus-outline-color: var(--ef-focus) !important;
+    --text-color: var(--ef-fg) !important;
+    --text-color-deemphasized: var(--ef-muted) !important;
+    --background-color-canvas: var(--ef-bg) !important;
+    --background-color-box: var(--ef-bg1) !important;
+    --border-color: var(--ef-bg3) !important;
+    --border-color-interactive: var(--ef-bg5) !important;
+    --icon-color: var(--ef-fg-mid) !important;
+    --button-background-color-primary: var(--ef-fg) !important;
+    --button-background-color-primary-hover: var(--ef-fg-hi) !important;
+    --button-text-color-primary: var(--ef-bg-dim) !important;
+    --button-text-color: var(--ef-fg) !important;
+
+    /* new tab page */
+    --newtab-background-color: var(--ef-bg) !important;
+    --newtab-background-color-secondary: var(--ef-bg1) !important;
+    --newtab-text-primary-color: var(--ef-fg) !important;
+    --newtab-text-secondary-color: var(--ef-muted) !important;
+    --newtab-element-hover-color: var(--ef-hover-strong) !important;
+    --newtab-element-active-color: var(--ef-selected) !important;
+    --newtab-primary-action-background: var(--ef-fg) !important;
+    --newtab-border-color: var(--ef-bg3) !important;
+    --newtab-link-primary-color: var(--ef-blue) !important;
+    --newtab-search-border-color: var(--ef-bg3) !important;
+    --newtab-search-dropdown-background: var(--ef-frame) !important;
+    --newtab-wordmark-color: var(--ef-fg-hi) !important;
+  }
+  html, body { background-color: var(--ef-bg) !important; color: var(--ef-fg) !important; }
+  ::selection { background: var(--ef-selection) !important; color: inherit !important; }
+  * { scrollbar-width: thin; scrollbar-color: rgba(133, 146, 137, .38) transparent; }
+  input, textarea, select { font-family: inherit; }
+  code, pre, .monospace { font-family: var(--nthx-font-mono) !important; }
+}

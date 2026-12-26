@@ -1,0 +1,56 @@
+/*
+ * Everforest Dark Medium (Nthx) — shared palette & fonts.
+ * Same values as jlab-theme/css/01-tokens.css, so Firefox, Jupyter, Obsidian and Windows Terminal match.
+ * Imported by userChrome.css and userContent.css.
+ */
+@font-face {
+  font-family: "Nthx Mono"; font-style: normal; font-weight: 400; font-display: swap;
+  src: local("IosevkaTerm NF"), local("IosevkaTermNF"), local("IosevkaTerm Nerd Font"), local("IosevkaTerm Nerd Font Regular"),
+       url("fonts/IosevkaTermNF-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nthx Mono"; font-style: normal; font-weight: 700; font-display: swap;
+  src: local("IosevkaTerm NF Bold"), local("IosevkaTermNF-Bold"), local("IosevkaTerm Nerd Font Bold"),
+       url("fonts/IosevkaTermNF-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nthx Mono"; font-style: italic; font-weight: 400; font-display: swap;
+  src: local("IosevkaTerm NF Italic"), local("IosevkaTermNF-Italic"), local("IosevkaTerm Nerd Font Italic"),
+       url("fonts/IosevkaTermNF-Italic.woff2") format("woff2");
+}
+
+:root {
+  --ef-frame-deep: #11111B;   /* window edge */
+  --ef-frame: #181825;        /* chrome: tab strip, menus, status */
+  --ef-bg-dim: #232A2E;       /* inputs, code */
+  --ef-bg-dim2: #293136;
+  --ef-bg: #2D353B;           /* content surface: toolbar, selected tab, pages */
+  --ef-bg1: #343F44;          /* panels, sidebars */
+  --ef-bg2: #3D484D;
+  --ef-bg3: #475258;          /* borders */
+  --ef-bg4: #4F585E;
+  --ef-bg5: #56635F;
+  --ef-fg: #D3C6AA;
+  --ef-fg-hi: #E0D2B2;
+  --ef-fg-mid: #B8BBAE;
+  --ef-muted: #9DA9A0;
+  --ef-grey: #859289;
+  --ef-red: #E67E80;
+  --ef-orange: #E69875;
+  --ef-yellow: #DBBC7F;
+  --ef-green: #A7C080;
+  --ef-aqua: #83C092;
+  --ef-blue: #7FBBB3;
+  --ef-purple: #D699B6;
+
+  --ef-hover: rgba(211, 198, 170, 0.055);
+  --ef-hover-strong: rgba(211, 198, 170, 0.09);
+  --ef-selected: rgba(211, 198, 170, 0.095);
+  --ef-selected-line: rgba(211, 198, 170, 0.34);
+  --ef-focus: rgba(211, 198, 170, 0.60);
+  --ef-selection: rgba(127, 187, 179, 0.28);
+  --ef-glass-border: rgba(211, 198, 170, 0.16);
+
+  --nthx-font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --nthx-font-mono: "Nthx Mono", "IosevkaTerm Nerd Font", "IosevkaTerm NF", "JetBrainsMono Nerd Font", Consolas, monospace;
+}
